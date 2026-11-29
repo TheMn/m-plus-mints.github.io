@@ -1,0 +1,1202 @@
+[
+ {
+  "subject": "Accountancy",
+  "year": 2006,
+  "shareA": 43.4
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2007,
+  "shareA": 48.8
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2008,
+  "shareA": 50.4
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2009,
+  "shareA": 48.6
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2010,
+  "shareA": 50.0
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2011,
+  "shareA": 52.6
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2012,
+  "shareA": 46.3
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2013,
+  "shareA": 47.7
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2014,
+  "shareA": 48.3
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2015,
+  "shareA": 49.0
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2016,
+  "shareA": 51.2
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2017,
+  "shareA": 49.4
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2018,
+  "shareA": 55.6
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2019,
+  "shareA": 55.8
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2020,
+  "shareA": 60.0
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2021,
+  "shareA": 58.4
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2022,
+  "shareA": 66.1
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2023,
+  "shareA": 69.6
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2024,
+  "shareA": 71.7
+ },
+ {
+  "subject": "Accountancy",
+  "year": 2025,
+  "shareA": 76.0
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2006,
+  "shareA": 52.1
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2007,
+  "shareA": 54.1
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2008,
+  "shareA": 55.8
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2009,
+  "shareA": 57.3
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2010,
+  "shareA": 57.0
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2011,
+  "shareA": 56.9
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2012,
+  "shareA": 62.0
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2013,
+  "shareA": 65.5
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2014,
+  "shareA": 67.3
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2015,
+  "shareA": 68.2
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2016,
+  "shareA": 72.4
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2017,
+  "shareA": 73.5
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2018,
+  "shareA": 75.3
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2019,
+  "shareA": 73.0
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2020,
+  "shareA": 78.5
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2021,
+  "shareA": 77.2
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2022,
+  "shareA": 79.7
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2023,
+  "shareA": 83.6
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2024,
+  "shareA": 84.1
+ },
+ {
+  "subject": "Business Administration",
+  "year": 2025,
+  "shareA": 85.7
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2006,
+  "shareA": 35.0
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2007,
+  "shareA": 34.4
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2008,
+  "shareA": 39.1
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2009,
+  "shareA": 36.2
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2010,
+  "shareA": 34.3
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2011,
+  "shareA": 32.9
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2012,
+  "shareA": 34.6
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2013,
+  "shareA": 43.7
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2014,
+  "shareA": 44.1
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2015,
+  "shareA": 42.9
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2016,
+  "shareA": 45.6
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2017,
+  "shareA": 45.7
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2018,
+  "shareA": 44.9
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2019,
+  "shareA": 45.2
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2020,
+  "shareA": 50.5
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2021,
+  "shareA": 50.1
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2022,
+  "shareA": 48.5
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2023,
+  "shareA": 52.2
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2024,
+  "shareA": 53.2
+ },
+ {
+  "subject": "Chemistry",
+  "year": 2025,
+  "shareA": 54.0
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2006,
+  "shareA": 43.4
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2007,
+  "shareA": 41.2
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2008,
+  "shareA": 44.1
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2009,
+  "shareA": 42.6
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2010,
+  "shareA": 45.2
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2011,
+  "shareA": 46.2
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2012,
+  "shareA": 47.5
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2013,
+  "shareA": 49.1
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2014,
+  "shareA": 49.1
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2015,
+  "shareA": 51.6
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2016,
+  "shareA": 54.3
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2017,
+  "shareA": 56.4
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2018,
+  "shareA": 63.2
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2019,
+  "shareA": 63.7
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2020,
+  "shareA": 74.3
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2021,
+  "shareA": 70.3
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2022,
+  "shareA": 71.3
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2023,
+  "shareA": 73.7
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2024,
+  "shareA": 73.8
+ },
+ {
+  "subject": "Computer Science",
+  "year": 2025,
+  "shareA": 75.1
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2006,
+  "shareA": 41.3
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2007,
+  "shareA": 41.2
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2008,
+  "shareA": 39.9
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2009,
+  "shareA": 37.6
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2010,
+  "shareA": 39.0
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2011,
+  "shareA": 39.7
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2012,
+  "shareA": 41.4
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2013,
+  "shareA": 43.0
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2014,
+  "shareA": 40.7
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2015,
+  "shareA": 42.8
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2016,
+  "shareA": 44.0
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2017,
+  "shareA": 44.6
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2018,
+  "shareA": 46.9
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2019,
+  "shareA": 45.5
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2020,
+  "shareA": 54.4
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2021,
+  "shareA": 50.2
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2022,
+  "shareA": 49.0
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2023,
+  "shareA": 53.8
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2024,
+  "shareA": 54.2
+ },
+ {
+  "subject": "Electrical & Computer Eng.",
+  "year": 2025,
+  "shareA": 55.7
+ },
+ {
+  "subject": "Economics",
+  "year": 2006,
+  "shareA": 29.7
+ },
+ {
+  "subject": "Economics",
+  "year": 2007,
+  "shareA": 31.3
+ },
+ {
+  "subject": "Economics",
+  "year": 2008,
+  "shareA": 31.3
+ },
+ {
+  "subject": "Economics",
+  "year": 2009,
+  "shareA": 32.8
+ },
+ {
+  "subject": "Economics",
+  "year": 2010,
+  "shareA": 37.5
+ },
+ {
+  "subject": "Economics",
+  "year": 2011,
+  "shareA": 37.7
+ },
+ {
+  "subject": "Economics",
+  "year": 2012,
+  "shareA": 36.3
+ },
+ {
+  "subject": "Economics",
+  "year": 2013,
+  "shareA": 40.9
+ },
+ {
+  "subject": "Economics",
+  "year": 2014,
+  "shareA": 42.9
+ },
+ {
+  "subject": "Economics",
+  "year": 2015,
+  "shareA": 41.3
+ },
+ {
+  "subject": "Economics",
+  "year": 2016,
+  "shareA": 44.5
+ },
+ {
+  "subject": "Economics",
+  "year": 2017,
+  "shareA": 47.3
+ },
+ {
+  "subject": "Economics",
+  "year": 2018,
+  "shareA": 50.8
+ },
+ {
+  "subject": "Economics",
+  "year": 2019,
+  "shareA": 53.5
+ },
+ {
+  "subject": "Economics",
+  "year": 2020,
+  "shareA": 67.7
+ },
+ {
+  "subject": "Economics",
+  "year": 2021,
+  "shareA": 60.8
+ },
+ {
+  "subject": "Economics",
+  "year": 2022,
+  "shareA": 58.4
+ },
+ {
+  "subject": "Economics",
+  "year": 2023,
+  "shareA": 56.6
+ },
+ {
+  "subject": "Economics",
+  "year": 2024,
+  "shareA": 59.5
+ },
+ {
+  "subject": "Economics",
+  "year": 2025,
+  "shareA": 61.7
+ },
+ {
+  "subject": "Finance",
+  "year": 2006,
+  "shareA": 38.3
+ },
+ {
+  "subject": "Finance",
+  "year": 2007,
+  "shareA": 40.2
+ },
+ {
+  "subject": "Finance",
+  "year": 2008,
+  "shareA": 44.0
+ },
+ {
+  "subject": "Finance",
+  "year": 2009,
+  "shareA": 47.9
+ },
+ {
+  "subject": "Finance",
+  "year": 2010,
+  "shareA": 46.1
+ },
+ {
+  "subject": "Finance",
+  "year": 2011,
+  "shareA": 43.2
+ },
+ {
+  "subject": "Finance",
+  "year": 2012,
+  "shareA": 50.2
+ },
+ {
+  "subject": "Finance",
+  "year": 2013,
+  "shareA": 50.2
+ },
+ {
+  "subject": "Finance",
+  "year": 2014,
+  "shareA": 51.7
+ },
+ {
+  "subject": "Finance",
+  "year": 2015,
+  "shareA": 53.0
+ },
+ {
+  "subject": "Finance",
+  "year": 2016,
+  "shareA": 55.0
+ },
+ {
+  "subject": "Finance",
+  "year": 2017,
+  "shareA": 58.2
+ },
+ {
+  "subject": "Finance",
+  "year": 2018,
+  "shareA": 58.3
+ },
+ {
+  "subject": "Finance",
+  "year": 2019,
+  "shareA": 59.5
+ },
+ {
+  "subject": "Finance",
+  "year": 2020,
+  "shareA": 71.9
+ },
+ {
+  "subject": "Finance",
+  "year": 2021,
+  "shareA": 65.5
+ },
+ {
+  "subject": "Finance",
+  "year": 2022,
+  "shareA": 65.7
+ },
+ {
+  "subject": "Finance",
+  "year": 2023,
+  "shareA": 69.8
+ },
+ {
+  "subject": "Finance",
+  "year": 2024,
+  "shareA": 70.7
+ },
+ {
+  "subject": "Finance",
+  "year": 2025,
+  "shareA": 77.7
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2006,
+  "shareA": 30.5
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2007,
+  "shareA": 29.1
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2008,
+  "shareA": 29.7
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2009,
+  "shareA": 31.6
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2010,
+  "shareA": 30.6
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2011,
+  "shareA": 33.0
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2012,
+  "shareA": 32.9
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2013,
+  "shareA": 34.4
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2014,
+  "shareA": 34.1
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2015,
+  "shareA": 33.0
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2016,
+  "shareA": 33.0
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2017,
+  "shareA": 32.5
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2018,
+  "shareA": 33.9
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2019,
+  "shareA": 33.2
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2020,
+  "shareA": 48.1
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2021,
+  "shareA": 46.0
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2022,
+  "shareA": 47.0
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2023,
+  "shareA": 50.7
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2024,
+  "shareA": 47.3
+ },
+ {
+  "subject": "Mathematics",
+  "year": 2025,
+  "shareA": 47.1
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2006,
+  "shareA": 37.3
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2007,
+  "shareA": 37.4
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2008,
+  "shareA": 37.1
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2009,
+  "shareA": 35.7
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2010,
+  "shareA": 38.7
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2011,
+  "shareA": 37.9
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2012,
+  "shareA": 35.3
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2013,
+  "shareA": 34.6
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2014,
+  "shareA": 36.0
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2015,
+  "shareA": 37.4
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2016,
+  "shareA": 38.2
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2017,
+  "shareA": 41.5
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2018,
+  "shareA": 42.1
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2019,
+  "shareA": 40.4
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2020,
+  "shareA": 54.6
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2021,
+  "shareA": 51.2
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2022,
+  "shareA": 47.1
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2023,
+  "shareA": 52.0
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2024,
+  "shareA": 56.7
+ },
+ {
+  "subject": "Molecular & Cellular Biology",
+  "year": 2025,
+  "shareA": 57.9
+ },
+ {
+  "subject": "Physics",
+  "year": 2006,
+  "shareA": 32.8
+ },
+ {
+  "subject": "Physics",
+  "year": 2007,
+  "shareA": 32.7
+ },
+ {
+  "subject": "Physics",
+  "year": 2008,
+  "shareA": 33.7
+ },
+ {
+  "subject": "Physics",
+  "year": 2009,
+  "shareA": 33.8
+ },
+ {
+  "subject": "Physics",
+  "year": 2010,
+  "shareA": 36.1
+ },
+ {
+  "subject": "Physics",
+  "year": 2011,
+  "shareA": 34.1
+ },
+ {
+  "subject": "Physics",
+  "year": 2012,
+  "shareA": 36.3
+ },
+ {
+  "subject": "Physics",
+  "year": 2013,
+  "shareA": 38.7
+ },
+ {
+  "subject": "Physics",
+  "year": 2014,
+  "shareA": 37.0
+ },
+ {
+  "subject": "Physics",
+  "year": 2015,
+  "shareA": 37.9
+ },
+ {
+  "subject": "Physics",
+  "year": 2016,
+  "shareA": 39.8
+ },
+ {
+  "subject": "Physics",
+  "year": 2017,
+  "shareA": 41.6
+ },
+ {
+  "subject": "Physics",
+  "year": 2018,
+  "shareA": 39.9
+ },
+ {
+  "subject": "Physics",
+  "year": 2019,
+  "shareA": 39.4
+ },
+ {
+  "subject": "Physics",
+  "year": 2020,
+  "shareA": 50.9
+ },
+ {
+  "subject": "Physics",
+  "year": 2021,
+  "shareA": 47.0
+ },
+ {
+  "subject": "Physics",
+  "year": 2022,
+  "shareA": 47.0
+ },
+ {
+  "subject": "Physics",
+  "year": 2023,
+  "shareA": 52.3
+ },
+ {
+  "subject": "Physics",
+  "year": 2024,
+  "shareA": 56.0
+ },
+ {
+  "subject": "Physics",
+  "year": 2025,
+  "shareA": 57.1
+ },
+ {
+  "subject": "Psychology",
+  "year": 2006,
+  "shareA": 39.0
+ },
+ {
+  "subject": "Psychology",
+  "year": 2007,
+  "shareA": 39.0
+ },
+ {
+  "subject": "Psychology",
+  "year": 2008,
+  "shareA": 39.5
+ },
+ {
+  "subject": "Psychology",
+  "year": 2009,
+  "shareA": 41.6
+ },
+ {
+  "subject": "Psychology",
+  "year": 2010,
+  "shareA": 41.2
+ },
+ {
+  "subject": "Psychology",
+  "year": 2011,
+  "shareA": 39.5
+ },
+ {
+  "subject": "Psychology",
+  "year": 2012,
+  "shareA": 42.4
+ },
+ {
+  "subject": "Psychology",
+  "year": 2013,
+  "shareA": 42.8
+ },
+ {
+  "subject": "Psychology",
+  "year": 2014,
+  "shareA": 42.1
+ },
+ {
+  "subject": "Psychology",
+  "year": 2015,
+  "shareA": 42.4
+ },
+ {
+  "subject": "Psychology",
+  "year": 2016,
+  "shareA": 42.1
+ },
+ {
+  "subject": "Psychology",
+  "year": 2017,
+  "shareA": 43.6
+ },
+ {
+  "subject": "Psychology",
+  "year": 2018,
+  "shareA": 46.8
+ },
+ {
+  "subject": "Psychology",
+  "year": 2019,
+  "shareA": 43.2
+ },
+ {
+  "subject": "Psychology",
+  "year": 2020,
+  "shareA": 60.5
+ },
+ {
+  "subject": "Psychology",
+  "year": 2021,
+  "shareA": 61.4
+ },
+ {
+  "subject": "Psychology",
+  "year": 2022,
+  "shareA": 56.3
+ },
+ {
+  "subject": "Psychology",
+  "year": 2023,
+  "shareA": 63.9
+ },
+ {
+  "subject": "Psychology",
+  "year": 2024,
+  "shareA": 63.3
+ },
+ {
+  "subject": "Psychology",
+  "year": 2025,
+  "shareA": 68.6
+ },
+ {
+  "subject": "Statistics",
+  "year": 2006,
+  "shareA": 57.7
+ },
+ {
+  "subject": "Statistics",
+  "year": 2007,
+  "shareA": 52.9
+ },
+ {
+  "subject": "Statistics",
+  "year": 2008,
+  "shareA": 57.9
+ },
+ {
+  "subject": "Statistics",
+  "year": 2009,
+  "shareA": 62.1
+ },
+ {
+  "subject": "Statistics",
+  "year": 2010,
+  "shareA": 60.4
+ },
+ {
+  "subject": "Statistics",
+  "year": 2011,
+  "shareA": 57.3
+ },
+ {
+  "subject": "Statistics",
+  "year": 2012,
+  "shareA": 58.4
+ },
+ {
+  "subject": "Statistics",
+  "year": 2013,
+  "shareA": 62.7
+ },
+ {
+  "subject": "Statistics",
+  "year": 2014,
+  "shareA": 55.6
+ },
+ {
+  "subject": "Statistics",
+  "year": 2015,
+  "shareA": 59.5
+ },
+ {
+  "subject": "Statistics",
+  "year": 2016,
+  "shareA": 57.5
+ },
+ {
+  "subject": "Statistics",
+  "year": 2017,
+  "shareA": 56.9
+ },
+ {
+  "subject": "Statistics",
+  "year": 2018,
+  "shareA": 55.4
+ },
+ {
+  "subject": "Statistics",
+  "year": 2019,
+  "shareA": 59.1
+ },
+ {
+  "subject": "Statistics",
+  "year": 2020,
+  "shareA": 70.7
+ },
+ {
+  "subject": "Statistics",
+  "year": 2021,
+  "shareA": 64.6
+ },
+ {
+  "subject": "Statistics",
+  "year": 2022,
+  "shareA": 65.1
+ },
+ {
+  "subject": "Statistics",
+  "year": 2023,
+  "shareA": 67.5
+ },
+ {
+  "subject": "Statistics",
+  "year": 2024,
+  "shareA": 65.6
+ },
+ {
+  "subject": "Statistics",
+  "year": 2025,
+  "shareA": 66.1
+ }
+]

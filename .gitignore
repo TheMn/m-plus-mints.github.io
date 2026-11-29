@@ -1,0 +1,3 @@
+# Raw dataset (12 MB) is downloaded by scripts/prepare_data.py, not committed
+data/raw/
+__pycache__/
