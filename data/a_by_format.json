@@ -1,0 +1,22 @@
+[
+ {
+  "format": "Lecture",
+  "shareA": 65.0,
+  "graded": 236913
+ },
+ {
+  "format": "Discussion",
+  "shareA": 71.5,
+  "graded": 18604
+ },
+ {
+  "format": "Lab",
+  "shareA": 78.1,
+  "graded": 9460
+ },
+ {
+  "format": "Online",
+  "shareA": 82.7,
+  "graded": 107558
+ }
+]

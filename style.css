@@ -1,44 +1,186 @@
-/* Apply Fira Sans to all general text */
-body, p, li, a, span {
-    font-family: 'Fira Sans', sans-serif;
-    color: #333333;
-    line-height: 1.6;
-    margin: 0;
-    padding: 20px;
-    background-color: #ffffff;
+/* ===== Tokens ===== */
+:root {
+    --unige-blue: #00234c;
+    --text: #333333;
+    --text-muted: #666666;
+    --surface: #ffffff;
+    --surface-alt: #f5f7fa;
+    --rule: #e3e6eb;
+
+    /* Grade bands: one-hue ordinal ramp (validated, light end >= 2:1 on white) */
+    --grade-a: #0e3d7e;
+    --grade-b: #1b64be;
+    --grade-c: #519ced;
+    --grade-df: #84b9f3;
+
+    /* Years: categorical slots (validated for colour-blind separation) */
+    --year-2019: #f47230;
+    --year-2025: #257de0;
+
+    /* Heatmap: sequential blue, 6 bins */
+    --heat-0: #cce3fd;
+    --heat-1: #9dc8f7;
+    --heat-2: #6aabf1;
+    --heat-3: #338ced;
+    --heat-4: #2370cd;
+    --heat-5: #0e3d7e;
 }
 
-/* Apply Roboto Slab to all headings */
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 400;
+    color: var(--text);
+    background-color: var(--surface);
+    line-height: 1.6;
+}
+
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Roboto Slab', serif;
-    /* Check id.unige.it for the exact hex code of the official Unige Blue */
-    color: #00234c; 
+    color: var(--unige-blue);
+    line-height: 1.25;
 }
 
-/* SVG Selectors (Replacing inline styles) */
-.sample-chart {
-    background-color: #f9f9f9;
-    border: 1px solid #e0e0e0;
-    display: block;
-    margin-top: 15px;
+a { color: var(--unige-blue); }
+
+main, .site-header, .site-footer {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 16px;
 }
 
-.chart-element {
-    /* Check id.unige.it for the exact hex code of the official Unige Red */
-    fill: #cc0000; 
-    stroke: #00234c;
-    stroke-width: 4px;
+/* ===== Header ===== */
+.site-header {
+    padding-top: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+}
+.site-header h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 8px 0 12px; }
+.kicker { margin: 0; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.subtitle { font-size: 1.2rem; font-weight: 300; margin: 0 0 12px; }
+.byline { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+/* ===== Sections ===== */
+section { padding: 32px 0; }
+section + section { border-top: 1px solid var(--rule); }
+.section-subtitle { font-size: 1.1rem; font-weight: 300; margin-top: -8px; color: var(--text-muted); }
+.chapters li { margin-bottom: 6px; }
+
+/* ===== Chart blocks ===== */
+.chart-block { margin: 40px 0; }
+.chart-block h3 { margin: 0 0 4px; font-size: 1.2rem; }
+.chart-note { margin: 0 0 12px; color: var(--text-muted); font-size: 0.95rem; }
+.chart { overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 620px; height: auto; overflow: visible; }
+
+.caveat {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--unige-blue);
+    padding: 12px 20px;
+    margin-top: 40px;
+}
+.caveat h3 { margin-top: 4px; font-size: 1.05rem; }
+
+/* ===== Legends (HTML) ===== */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; font-size: 0.85rem; color: var(--text-muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.swatch.dot { border-radius: 50%; }
+
+/* ===== SVG text & axes (no inline styles: everything via classes) ===== */
+.chart text { font-family: 'Fira Sans', sans-serif; fill: var(--text-muted); font-size: 12px; }
+.chart .value-label { fill: var(--text); font-size: 12px; font-weight: 500; }
+.chart .panel-title { fill: var(--text); font-size: 15px; font-weight: 500; }
+.chart .annotation { fill: var(--text); font-size: 11px; }
+.chart .annotation-line { stroke: var(--text-muted); stroke-width: 1px; }
+.axis path, .axis line { stroke: var(--rule); }
+.axis .domain { display: none; }
+.grid line { stroke: var(--rule); stroke-width: 1px; }
+.grid .domain { display: none; }
+.baseline { stroke: #b8bec7; stroke-width: 1px; }
+
+/* ===== Mark colours ===== */
+.fill-A    { fill: var(--grade-a); }
+.fill-B    { fill: var(--grade-b); }
+.fill-C    { fill: var(--grade-c); }
+.fill-DF   { fill: var(--grade-df); }
+.fill-2019 { fill: var(--year-2019); }
+.fill-2025 { fill: var(--year-2025); }
+.fill-bar  { fill: var(--year-2025); }
+.heat-0 { fill: var(--heat-0); }
+.heat-1 { fill: var(--heat-1); }
+.heat-2 { fill: var(--heat-2); }
+.heat-3 { fill: var(--heat-3); }
+.heat-4 { fill: var(--heat-4); }
+.heat-5 { fill: var(--heat-5); }
+
+/* Swatches reuse the same tokens */
+.swatch.fill-A    { background: var(--grade-a); }
+.swatch.fill-B    { background: var(--grade-b); }
+.swatch.fill-C    { background: var(--grade-c); }
+.swatch.fill-DF   { background: var(--grade-df); }
+.swatch.fill-2019 { background: var(--year-2019); }
+.swatch.fill-2025 { background: var(--year-2025); }
+.swatch.heat-0 { background: var(--heat-0); }
+.swatch.heat-1 { background: var(--heat-1); }
+.swatch.heat-2 { background: var(--heat-2); }
+.swatch.heat-3 { background: var(--heat-3); }
+.swatch.heat-4 { background: var(--heat-4); }
+.swatch.heat-5 { background: var(--heat-5); }
+
+.dumbbell-link { stroke: #b8bec7; stroke-width: 2px; }
+.dot { stroke: var(--surface); stroke-width: 2px; }
+
+/* Hover feedback */
+.mark { transition: opacity 120ms; }
+.chart svg.is-hovering .mark { opacity: 0.35; }
+.chart svg.is-hovering .mark.is-active { opacity: 1; }
+.hit { fill: transparent; cursor: default; }
+
+/* ===== Tooltip ===== */
+.tooltip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text);
+    opacity: 0;
+    transition: opacity 100ms;
+    z-index: 10;
+    max-width: 260px;
+}
+.tooltip.is-visible { opacity: 1; }
+.tooltip .tt-title { font-weight: 500; margin-bottom: 4px; }
+.tooltip .tt-row { display: flex; align-items: center; gap: 6px; }
+.tooltip .tt-row .tt-value { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
+
+/* ===== Footer ===== */
+.site-footer {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 24px;
+    padding-bottom: 32px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.site-footer p { margin: 2px 0; }
+.project-logo { width: 80px; height: auto; flex-shrink: 0; }
+
+@media (max-width: 560px) {
+    .site-footer { flex-direction: column; align-items: flex-start; }
 }
 
-/* Ensure images are responsive */
-img {
-    max-width: 100%;
-    height: auto;
-    margin-top: 15px;
-}
-
-.project-logo {
-    max-width: 100px;
-    display: block;
-    margin: 15px auto;
-}
+/* The waffle reads best at a fixed, modest size */
+#chart-waffle svg { max-width: 480px; min-width: 0; }

@@ -3,45 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Project Title</title>
-    
-    <!-- Load required fonts from Google Fonts -->
+    <title>Grades, Degrees and AI</title>
+    <meta name="description" content="How AI is changing the value of grades and degrees. A data visualization project by team M+Mints, University of Genoa.">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
-    
-    <!-- Link to the dedicated CSS file -->
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Main Project Title</h1>
-        <h2>Team M + Mints: Mohammad Hashemi, Amirhossein Mahdinejad, Mehrsa Malekzadeh</h2>
+    <header class="site-header">
+        <p class="kicker">Data Visualization &middot; University of Genoa &middot; 2026</p>
+        <h1>How AI Is Changing the Value of Grades and Degrees</h1>
+        <p class="subtitle">Now that AI can do much of the work that grades and degrees are supposed to certify, are they still worth what they used to be?</p>
+        <p class="byline">Team M+Mints: Mehrsa Malek Zadeh Amoli, Amirhossein Mahdinejad, Mohammad Hashemi</p>
     </header>
 
     <main>
-        <section id="project-description">
-            <h2>1. Project Description</h2>
-            <p>To be completed once task is defnied.</p>
-            
-            <h3>Data at Hand</h3>
-            <p>(e.g.) Our analysis is based on the following data structures:</p>
-            <ul>
-                <li>Dataset A</li>
-                <li>Dataset B</li>
-            </ul>
 
-            <h3>Sample Visualization Placeholder (just testing for now)</h3>
-            <!-- SVG styled strictly via CSS classes, NO inline styles (e.g. fill="", stroke="") -->
-            <svg class="sample-chart" width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="100" cy="100" r="80" class="chart-element" />
-            </svg>
-
-            <h3>Official Assets</h3>
-            <img src="logo_verticale_COLORE.png" alt="University of Genoa Logo" class="project-logo">
+        <!-- ============ SECTION 1: INTRODUCTION ============ -->
+        <section id="introduction">
+            <h2>1. Introduction</h2>
+            <p>
+                Since ChatGPT arrived in November 2022, a chatbot can write an essay, solve a problem set or
+                debug a program in seconds. Those are exactly the tasks that university grades are meant to
+                measure, and that a degree is meant to certify to an employer.
+            </p>
+            <p>
+                This site is written for <strong>students who are about to choose whether to go to university
+                and what to study</strong>, mainly final-year high school students. Their question is simple:
+                is the thing I am about to spend four years on still worth it? Every chart is meant to be
+                readable without a statistics background.
+            </p>
+            <p>We follow the question through four chapters:</p>
+            <ol class="chapters">
+                <li><strong>GPT goes to school</strong>: how widely students use AI for schoolwork.</li>
+                <li><strong>The &ldquo;A&rdquo; that means less</strong>: how grade distributions have changed, and how much of the change started before AI.</li>
+                <li><strong>The first job</strong>: whether degrees still pay off for recent graduates.</li>
+                <li><strong>The verdict</strong>: what changed, what was already changing, and what it means for someone choosing a degree.</li>
+            </ol>
+            <p>
+                We start with United States data, where public sources are richest. For every chapter we also
+                check one &ldquo;suspect&rdquo; other than AI (for example, the pandemic), so that the reader can
+                weigh the evidence.
+            </p>
         </section>
+
+        <!-- ============ SECTION 2: COMPARING CATEGORIES ============ -->
+        <section id="grades">
+            <h2>2. The &ldquo;A&rdquo; That Means Less</h2>
+            <p class="section-subtitle">How grades at the University of Illinois changed from 2006 to 2025, by year, course level, format and subject</p>
+            <p>
+                The University of Illinois Urbana-Champaign publishes the count of every letter grade, A+ to F,
+                given in every course section since 2005: more than 110,000 sections in total. We grouped the
+                grades into four bands (A, B, C, D/F) and compared them across categories. We use
+                <strong>2019</strong> as the &ldquo;before&rdquo; year (the last full year before both the
+                pandemic and ChatGPT) and <strong>2025</strong> as the &ldquo;after&rdquo; year.
+            </p>
+
+            <!-- Chart 1: Waffle -->
+            <figure class="chart-block">
+                <h3>Out of every 100 grades, 71 are now an A</h3>
+                <p class="chart-note">Each square is 1% of all letter grades given at UIUC in that year (Spring and Fall terms).</p>
+                <div class="legend" data-legend="grades"></div>
+                <div id="chart-waffle" class="chart"></div>
+            </figure>
+
+            <!-- Chart 2: 100% stacked bar -->
+            <figure class="chart-block">
+                <h3>The rise started long before ChatGPT</h3>
+                <p class="chart-note">
+                    Share of each grade band, per year. The A band grew steadily from 46% in 2006 to 58% in 2019,
+                    jumped during the 2020 pandemic, and has kept growing since.
+                </p>
+                <div class="legend" data-legend="grades"></div>
+                <div id="chart-stacked" class="chart"></div>
+            </figure>
+
+            <!-- Chart 3: Grouped bar -->
+            <figure class="chart-block">
+                <h3>A grades are up at every course level</h3>
+                <p class="chart-note">Share of A grades (A+, A, A&minus;) by course level, 2019 vs 2025. The largest gains are in 200- and 300-level courses.</p>
+                <div class="legend" data-legend="years"></div>
+                <div id="chart-level" class="chart"></div>
+            </figure>
+
+            <!-- Chart 4: Bar -->
+            <figure class="chart-block">
+                <h3>Online courses give the most A grades</h3>
+                <p class="chart-note">Share of A grades by course format in 2025. Online courses, where coursework is done unsupervised, top the list.</p>
+                <div id="chart-format" class="chart"></div>
+            </figure>
+
+            <!-- Chart 5: Heatmap -->
+            <figure class="chart-block">
+                <h3>Every large subject is getting darker</h3>
+                <p class="chart-note">Share of A grades in twelve of the largest subjects, per year. Darker means more A grades.</p>
+                <div class="legend" data-legend="heat"></div>
+                <div id="chart-heatmap" class="chart"></div>
+            </figure>
+
+            <!-- Chart 6 (extra): Dumbbell -->
+            <figure class="chart-block">
+                <h3>Psychology, Accountancy and Finance moved the most</h3>
+                <p class="chart-note">Share of A grades by subject, 2019 vs 2025, sorted by the size of the change (in percentage points).</p>
+                <div class="legend" data-legend="years"></div>
+                <div id="chart-dumbbell" class="chart"></div>
+            </figure>
+
+            <div class="caveat">
+                <h3>What these charts do and do not show</h3>
+                <p>
+                    They show that A grades became more common in almost every category we compared. They do
+                    not prove that AI caused it: the share of A grades was already rising for over a decade,
+                    and the biggest single jump came in 2020 with the pandemic, before ChatGPT existed.
+                    The data covers one university. In the next chapters we compare these patterns with
+                    AI-use data and a second university.
+                </p>
+            </div>
+        </section>
+
     </main>
 
+    <footer class="site-footer">
+        <img src="logo_verticale_COLORE.png" alt="University of Genoa logo" class="project-logo">
+        <div class="footer-text">
+            <p><strong>M+Mints</strong>: Mehrsa Malek Zadeh Amoli, Amirhossein Mahdinejad, Mohammad Hashemi</p>
+            <p>Data Visualization course, University of Genoa, 2026</p>
+            <p>
+                Data: <a href="https://github.com/wadefagen/datasets/tree/main/gpa">UIUC GPA dataset</a>
+                (Wade Fagen-Ulmschneider, University of Illinois). Charts made with <a href="https://d3js.org/">D3.js</a>.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="js/charts.js"></script>
 </body>
 </html>
