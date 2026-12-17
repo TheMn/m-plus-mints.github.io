@@ -1,0 +1,263 @@
+{
+  "release": "ACS 2024 1-year",
+  "measure": "Percent of population 25+ with a bachelor's degree or higher",
+  "source": "U.S. Census Bureau, ACS 2024 1-year, table B15003, via Census Reporter API",
+  "source_url": "https://data.census.gov/table/ACSDT1Y2024.B15003",
+  "states": [
+    {
+      "state": "District of Columbia",
+      "fips": "11",
+      "bachelor_or_higher_pct": 65.5
+    },
+    {
+      "state": "Massachusetts",
+      "fips": "25",
+      "bachelor_or_higher_pct": 48.3
+    },
+    {
+      "state": "Colorado",
+      "fips": "08",
+      "bachelor_or_higher_pct": 47.8
+    },
+    {
+      "state": "Vermont",
+      "fips": "50",
+      "bachelor_or_higher_pct": 45.1
+    },
+    {
+      "state": "Maryland",
+      "fips": "24",
+      "bachelor_or_higher_pct": 44.7
+    },
+    {
+      "state": "New Jersey",
+      "fips": "34",
+      "bachelor_or_higher_pct": 44.5
+    },
+    {
+      "state": "Virginia",
+      "fips": "51",
+      "bachelor_or_higher_pct": 43.3
+    },
+    {
+      "state": "Connecticut",
+      "fips": "09",
+      "bachelor_or_higher_pct": 42.6
+    },
+    {
+      "state": "New Hampshire",
+      "fips": "33",
+      "bachelor_or_higher_pct": 41.5
+    },
+    {
+      "state": "New York",
+      "fips": "36",
+      "bachelor_or_higher_pct": 41.2
+    },
+    {
+      "state": "Washington",
+      "fips": "53",
+      "bachelor_or_higher_pct": 41.0
+    },
+    {
+      "state": "Minnesota",
+      "fips": "27",
+      "bachelor_or_higher_pct": 40.0
+    },
+    {
+      "state": "Illinois",
+      "fips": "17",
+      "bachelor_or_higher_pct": 39.2
+    },
+    {
+      "state": "Utah",
+      "fips": "49",
+      "bachelor_or_higher_pct": 39.1
+    },
+    {
+      "state": "Rhode Island",
+      "fips": "44",
+      "bachelor_or_higher_pct": 39.0
+    },
+    {
+      "state": "California",
+      "fips": "06",
+      "bachelor_or_higher_pct": 38.1
+    },
+    {
+      "state": "Hawaii",
+      "fips": "15",
+      "bachelor_or_higher_pct": 37.8
+    },
+    {
+      "state": "Oregon",
+      "fips": "41",
+      "bachelor_or_higher_pct": 37.8
+    },
+    {
+      "state": "Maine",
+      "fips": "23",
+      "bachelor_or_higher_pct": 37.1
+    },
+    {
+      "state": "North Carolina",
+      "fips": "37",
+      "bachelor_or_higher_pct": 37.1
+    },
+    {
+      "state": "Pennsylvania",
+      "fips": "42",
+      "bachelor_or_higher_pct": 36.4
+    },
+    {
+      "state": "Georgia",
+      "fips": "13",
+      "bachelor_or_higher_pct": 36.3
+    },
+    {
+      "state": "Montana",
+      "fips": "30",
+      "bachelor_or_higher_pct": 36.3
+    },
+    {
+      "state": "Delaware",
+      "fips": "10",
+      "bachelor_or_higher_pct": 36.0
+    },
+    {
+      "state": "Kansas",
+      "fips": "20",
+      "bachelor_or_higher_pct": 36.0
+    },
+    {
+      "state": "Florida",
+      "fips": "12",
+      "bachelor_or_higher_pct": 35.8
+    },
+    {
+      "state": "Nebraska",
+      "fips": "31",
+      "bachelor_or_higher_pct": 35.4
+    },
+    {
+      "state": "Texas",
+      "fips": "48",
+      "bachelor_or_higher_pct": 35.2
+    },
+    {
+      "state": "Arizona",
+      "fips": "04",
+      "bachelor_or_higher_pct": 34.7
+    },
+    {
+      "state": "Wisconsin",
+      "fips": "55",
+      "bachelor_or_higher_pct": 34.6
+    },
+    {
+      "state": "South Dakota",
+      "fips": "46",
+      "bachelor_or_higher_pct": 34.2
+    },
+    {
+      "state": "North Dakota",
+      "fips": "38",
+      "bachelor_or_higher_pct": 34.0
+    },
+    {
+      "state": "Missouri",
+      "fips": "29",
+      "bachelor_or_higher_pct": 33.5
+    },
+    {
+      "state": "Michigan",
+      "fips": "26",
+      "bachelor_or_higher_pct": 33.3
+    },
+    {
+      "state": "South Carolina",
+      "fips": "45",
+      "bachelor_or_higher_pct": 33.3
+    },
+    {
+      "state": "Idaho",
+      "fips": "16",
+      "bachelor_or_higher_pct": 33.0
+    },
+    {
+      "state": "Alaska",
+      "fips": "02",
+      "bachelor_or_higher_pct": 32.8
+    },
+    {
+      "state": "Ohio",
+      "fips": "39",
+      "bachelor_or_higher_pct": 32.4
+    },
+    {
+      "state": "Tennessee",
+      "fips": "47",
+      "bachelor_or_higher_pct": 32.4
+    },
+    {
+      "state": "Wyoming",
+      "fips": "56",
+      "bachelor_or_higher_pct": 32.3
+    },
+    {
+      "state": "Iowa",
+      "fips": "19",
+      "bachelor_or_higher_pct": 32.1
+    },
+    {
+      "state": "New Mexico",
+      "fips": "35",
+      "bachelor_or_higher_pct": 31.8
+    },
+    {
+      "state": "Indiana",
+      "fips": "18",
+      "bachelor_or_higher_pct": 30.7
+    },
+    {
+      "state": "Alabama",
+      "fips": "01",
+      "bachelor_or_higher_pct": 29.9
+    },
+    {
+      "state": "Oklahoma",
+      "fips": "40",
+      "bachelor_or_higher_pct": 29.3
+    },
+    {
+      "state": "Nevada",
+      "fips": "32",
+      "bachelor_or_higher_pct": 28.5
+    },
+    {
+      "state": "Kentucky",
+      "fips": "21",
+      "bachelor_or_higher_pct": 27.9
+    },
+    {
+      "state": "Louisiana",
+      "fips": "22",
+      "bachelor_or_higher_pct": 27.8
+    },
+    {
+      "state": "Arkansas",
+      "fips": "05",
+      "bachelor_or_higher_pct": 27.1
+    },
+    {
+      "state": "Mississippi",
+      "fips": "28",
+      "bachelor_or_higher_pct": 27.0
+    },
+    {
+      "state": "West Virginia",
+      "fips": "54",
+      "bachelor_or_higher_pct": 24.4
+    }
+  ]
+}

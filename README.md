@@ -8,10 +8,12 @@ Live site: https://m-plus-mints.github.io/
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page: homepage (title, subtitle, introduction, footer), section 2 and section 3 |
+| `index.html` | The page: homepage (title, subtitle, introduction, footer), sections 2, 3 and 4 |
 | `style.css` | All styling, including chart colours (SVG uses CSS classes only, no inline styles) |
 | `js/charts.js` | Shared chart helpers (tooltip, hover, legends) + the section 2 charts, D3.js v7 |
 | `js/distributions.js` | The section 3 charts |
+| `js/map.js` | The section 4 choropleth map (Albers USA projection) |
+| `scripts/prepare_map_data.py` | Builds `data/degree_by_state.json` from ACS table B15003 |
 | `data/*.json` | Small pre-aggregated data files the charts load |
 | `scripts/prepare_data.py` | Builds `data/*.json` from the raw UIUC GPA dataset |
 
@@ -48,3 +50,22 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Section 4 map ("Where a degree is common, and where it is rare")
+
+Choropleth map of the share of adults aged 25+ with a bachelor's degree or
+higher, by U.S. state, 2024. Illinois is outlined to connect with sections
+2–3. Darker (heat-0 … heat-5, same sequential blue as the section 2 heatmap)
+means more graduates: Massachusetts 48.3%, Illinois 39.2%, West Virginia
+24.4% (District of Columbia 65.5%, a city, not compared with states).
+
+- **Projection:** Albers USA (`d3.geoAlbersUsa`), an equal-area conic
+  projection standard for U.S. choropleths: states keep true relative
+  areas, Alaska/Hawaii are insets.
+- **Data:** U.S. Census Bureau, American Community Survey 2024 1-year,
+  table B15003 (educational attainment, population 25+), retrieved via the
+  Census Reporter API. Bachelor's or higher = B15003_022E+_023E+_024E+_025E
+  over _001E. Rebuild with `python scripts/prepare_map_data.py`.
+- **Shapes:** U.S. Census Bureau cartographic boundaries via the
+  [us-atlas](https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json)
+  package (CDN), decoded with topojson-client (CDN).
