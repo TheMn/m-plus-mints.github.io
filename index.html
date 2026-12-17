@@ -205,6 +205,55 @@
             </div>
         </section>
 
+<section id="map">
+    <h2>4. Where a Degree Is Common, and Where It Is Rare</h2>
+    <p class="section-subtitle">The share of adults with a bachelor's degree or higher, state by state</p>
+    <p>
+        Sections 2 and 3 looked at one university in Illinois. But a degree does not mean the same
+        thing everywhere: in some states almost half of all adults have one, in others barely a
+        quarter do. Where degrees are rare, having one can still set a graduate apart; where they
+        are common, employers can ask for one for almost any job, and the grade on it has to do
+        more of the talking.
+    </p>
+
+    <figure class="chart-block">
+        <h3>In Massachusetts 48% of adults have a degree; in West Virginia, 24%</h3>
+        <p class="chart-note">
+            Share of people aged 25 and over whose highest qualification is a bachelor's degree or
+            higher, 2024. Darker means more graduates. Illinois, home of the university in
+            sections 2 and 3, is outlined. Hover to read any state.
+        </p>
+        <div class="legend" data-legend="map"></div>
+        <div id="chart-map" class="chart"></div>
+    </figure>
+
+    <p>
+        The map uses an <strong>Albers equal-area projection</strong>, the standard projection for
+        maps of the United States: it keeps the true relative area of every state, so a large
+        state does not look more important than a small one just because of how the round Earth
+        was flattened. Alaska and Hawaii are moved in as insets so the rest of the country stays
+        readable. The District of Columbia (66%) is darkest of all, but it is a single city, not
+        a state, so we do not compare it with the others.
+    </p>
+
+    <div class="caveat">
+        <h3>What this map does and does not show</h3>
+        <p>
+            It shows where degree holders live in 2024, not where they studied, and not what a
+            degree is worth in each state: people move after graduating, and a state can have many
+            graduates because its jobs attract them. It also counts every adult aged 25 and over,
+            so it mixes many generations; it cannot show whether AI has changed anything yet.
+            What it does show is the starting point for our question: the value of a degree, and
+            of the grades on it, depends on how many other people have one where you look for work.
+        </p>
+        <p>
+            Data: U.S. Census Bureau, American Community Survey 2024 1-year estimates, table B15003
+            (educational attainment, population 25+), retrieved via Census Reporter.
+            State shapes: U.S. Census Bureau cartographic boundaries, via the us-atlas package.
+        </p>
+    </div>
+</section>
+
     </main>
 
     <footer class="site-footer">
@@ -214,7 +263,7 @@
             <p>Data Visualization course, University of Genoa, 2026</p>
             <p>
                 Data: <a href="https://github.com/wadefagen/datasets/tree/main/gpa">UIUC GPA dataset</a>
-                (Wade Fagen-Ulmschneider, University of Illinois). Charts made with <a href="https://d3js.org/">D3.js</a>.
+                (Wade Fagen-Ulmschneider, University of Illinois). Map data: U.S. Census Bureau ACS 2024 1-year, table B15003, via Census Reporter. Charts made with <a href="https://d3js.org/">D3.js</a>.
             </p>
         </div>
     </footer>
@@ -222,5 +271,7 @@
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script src="js/charts.js"></script>
     <script src="js/distributions.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="js/map.js"></script>
 </body>
 </html>

@@ -219,3 +219,11 @@ section + section { border-top: 1px solid var(--rule); }
 
 /* The waffle reads best at a fixed, modest size */
 #chart-waffle svg { max-width: 480px; min-width: 0; }
+
+/* Choropleth reuses the heat-0 … heat-5 sequential blue from section 2. */
+.map-state { stroke: var(--surface); stroke-width: 0.5px; }
+.map-borders { fill: none; stroke: var(--surface); stroke-width: 0.7px; pointer-events: none; }
+.map-illinois { stroke: var(--year-2019); stroke-width: 2px; }
+.map-nodata { fill: var(--context); }
+.map-label { font-weight: 500; }
+#chart-map svg { min-width: 0; }
