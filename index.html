@@ -19,7 +19,12 @@
         <p class="kicker">Data Visualization &middot; University of Genoa &middot; 2026</p>
         <h1>How AI Is Changing the Value of Grades and Degrees</h1>
         <p class="subtitle">Now that AI can do much of the work that grades and degrees are supposed to certify, are they still worth what they used to be?</p>
-        <p class="byline">Team M+Mints: Mehrsa Malek Zadeh Amoli, Amirhossein Mahdinejad, Mohammad Hashemi</p>
+        <p class="byline">
+            Team M+Mints<br>
+            Amirhossein Mahdinejad &mdash; data preprocessing, back-end and front-end development<br>
+            Mehrsa Malek Zadeh Amoli &mdash; documentation and front-end development<br>
+            Mohammad Hashemi &mdash; prompt and front-end development
+        </p>
     </header>
 
     <main>
@@ -38,17 +43,24 @@
                 is the thing I am about to spend four years on still worth it? Every chart is meant to be
                 readable without a statistics background.
             </p>
-            <p>We follow the question through four chapters:</p>
+            <p>
+                The project was developed collaboratively: all three team members discussed and decided
+                together which datasets and charts best served the story, and all three contributed to the
+                front-end development. Amirhossein mainly led the data preprocessing and back-end work,
+                Mehrsa mainly worked on documentation, and Mohammad mainly worked
+                on prompt development.
+            </p>
+            <p>We follow the question through four steps:</p>
             <ol class="chapters">
-                <li><strong>GPT goes to school</strong>: how widely students use AI for schoolwork.</li>
-                <li><strong>The &ldquo;A&rdquo; that means less</strong>: how grade distributions have changed, and how much of the change started before AI.</li>
-                <li><strong>The first job</strong>: whether degrees still pay off for recent graduates.</li>
+                <li><strong>The &ldquo;A&rdquo; that means less</strong>: how grade shares changed by year, level, format and subject.</li>
+                <li><strong>Squeezed against the ceiling</strong>: how the whole spread of course averages moved up and narrowed.</li>
+                <li><strong>Where a degree is common, and where it is rare</strong>: how degree attainment differs across U.S. states.</li>
                 <li><strong>The verdict</strong>: what changed, what was already changing, and what it means for someone choosing a degree.</li>
             </ol>
             <p>
-                We start with United States data, where public sources are richest. For every chapter we also
-                check one &ldquo;suspect&rdquo; other than AI (for example, the pandemic), so that the reader can
-                weigh the evidence.
+                We use United States data, where public sources are richest. Throughout, we also check
+                &ldquo;suspects&rdquo; other than AI &mdash; especially the pandemic and a trend that began long
+                before ChatGPT &mdash; so that the reader can weigh the evidence rather than jump to a cause.
             </p>
         </section>
 
@@ -120,8 +132,8 @@
                     They show that A grades became more common in almost every category we compared. They do
                     not prove that AI caused it: the share of A grades was already rising for over a decade,
                     and the biggest single jump came in 2020 with the pandemic, before ChatGPT existed.
-                    The data covers one university. In the next chapters we compare these patterns with
-                    AI-use data and a second university.
+                    The data covers one university, so it cannot by itself describe higher education as a
+                    whole. We return to that limit in the conclusion and methodology.
                 </p>
             </div>
         </section>
@@ -254,12 +266,138 @@
     </div>
 </section>
 
+        <!-- ============ SECTION 5: CONCLUSION ============ -->
+        <section id="conclusion">
+            <h2>5. The Verdict</h2>
+            <p class="section-subtitle">A degree has not become worthless, but a grade now carries less information on its own</p>
+            <p>
+                So, is university still worth it? Our data cannot answer that with a simple yes or no:
+                we did not measure earnings, employment or what students actually learned. What the
+                evidence does show is narrower, and still important for someone choosing a degree:
+                <strong>the transcript is becoming a weaker signal, while the context around the degree
+                matters more.</strong>
+            </p>
+            <ul>
+                <li>
+                    <strong>An A is now the normal grade.</strong> At UIUC, A-range grades rose from 46%
+                    of letter grades in 2006 to 58% in 2019 and about 71% in 2025. When most grades
+                    sit in the top band, an A separates students less clearly than it used to.
+                </li>
+                <li>
+                    <strong>The whole distribution moved up.</strong> The typical course average rose
+                    from 3.26 to 3.65 and the spread narrowed against the 4.0 ceiling. This is not
+                    only a story about a few easy courses: lower-graded courses moved toward the top
+                    as well.
+                </li>
+                <li>
+                    <strong>Scarcity depends on place.</strong> In 2024, 48% of adults in Massachusetts
+                    had a bachelor&rsquo;s degree or higher, compared with 24% in West Virginia. The same
+                    credential can be common in one labour market and distinctive in another.
+                </li>
+            </ul>
+            <p>
+                AI may be part of the recent story, especially where coursework is unsupervised:
+                online courses had the highest A share in 2025. But that pattern is not proof. Online
+                courses also differ in subject mix, assessment design and who chooses them. More
+                importantly, A grades were already rising for more than a decade, and the sharpest jump
+                came during the pandemic in 2020, before ChatGPT. Blaming AI alone would ignore the
+                timeline in our own charts.
+            </p>
+            <p>
+                For a student deciding what to study, the practical takeaway is not &ldquo;skip
+                university.&rdquo; It is: <strong>do not treat the degree certificate or GPA as the whole
+                product.</strong> Ask what skills, projects, internships, references and demonstrable
+                work you will leave with, because those are harder to compress into one inflated-looking
+                grade. A degree can still open doors; increasingly, what you can show beyond the
+                transcript is what tells employers why you should walk through them.
+            </p>
+        </section>
+
+        <!-- ============ SECTION 6: METHODOLOGY ============ -->
+        <section id="methodology">
+            <h2>6. Methodology</h2>
+            <p class="section-subtitle">Where the numbers come from, what we changed, and what could mislead you</p>
+            <p>
+                We designed the site so that a reader can trace every chart back to a public source and
+                a documented transformation. The preprocessing code is in the
+                <a href="https://github.com/m-plus-mints/m-plus-mints.github.io">public GitHub repository</a>;
+                the browser only loads the small, pre-aggregated JSON files in <code>data/</code>.
+            </p>
+
+            <h3>Data sources</h3>
+            <ul>
+                <li>
+                    <strong>Grades:</strong> the
+                    <a href="https://github.com/wadefagen/datasets/tree/main/gpa">University of Illinois GPA dataset</a>,
+                    compiled by Wade Fagen-Ulmschneider from University of Illinois public releases.
+                    Each row is a course section with counts of letter grades.
+                </li>
+                <li>
+                    <strong>Degree attainment:</strong> U.S. Census Bureau, American Community Survey
+                    2024 1-year estimates,
+                    <a href="https://data.census.gov/table/ACSDT1Y2024.B15003">table B15003</a>,
+                    retrieved through the Census Reporter API.
+                </li>
+                <li>
+                    <strong>Map shapes:</strong> U.S. Census Bureau cartographic boundaries via the
+                    us-atlas package, drawn with an Albers USA equal-area projection.
+                </li>
+            </ul>
+
+            <h3>Cleaning and assumptions</h3>
+            <ul>
+                <li>Grade charts use <strong>Spring and Fall terms from 2006 to 2025</strong>, so years are comparable; smaller Summer and Winter terms are excluded.</li>
+                <li>Only letter grades A+ to F count. Withdrawals (<strong>W</strong>) are excluded because they are not grades.</li>
+                <li>Letter grades are grouped into four bands: <strong>A</strong> (A+, A, A&minus;), <strong>B</strong>, <strong>C</strong>, and <strong>D/F</strong>.</li>
+                <li>Course-format codes are grouped into Lecture, Discussion, Lab and Online using the mapping documented in <code>scripts/prepare_data.py</code>.</li>
+                <li>Subject charts use twelve large subjects present in both comparison years, rather than every subject code.</li>
+                <li>The source dataset already excludes very small sections for privacy: sections with 20 or fewer students are withheld, so the smallest included section has 21 students.</li>
+                <li><strong>No imputation:</strong> we do not invent or fill in missing grades, sections or states. Published counts and estimates are aggregated as reported.</li>
+            </ul>
+
+            <h3>Processing and visual encodings</h3>
+            <ul>
+                <li>Python scripts using pandas and NumPy convert the raw grade CSV into small JSON files; D3.js then draws the charts in the browser.</li>
+                <li>A-share means A-range grades divided by all letter grades in the selected group, multiplied by 100.</li>
+                <li>Each course section also gets one average grade on the 0&ndash;4.0 scale, weighted by its letter-grade counts. A+ and A both count as 4.0.</li>
+                <li>Fan charts show the median section average with the middle 50% and middle 80% of sections. Ridgelines and violins use Gaussian kernel density estimates with bandwidth 0.07 GPA points, reflected at the 4.0 ceiling.</li>
+                <li>Box plots use the median, quartiles and Tukey whiskers; each dot is one course section.</li>
+                <li>For the map, bachelor&rsquo;s-or-higher means ACS categories B15003_022E through B15003_025E divided by B15003_001E, the population aged 25 and over.</li>
+            </ul>
+
+            <h3>Limitations and uncertainty</h3>
+            <ul>
+                <li><strong>One university is not all higher education.</strong> UIUC patterns may not generalise to other institutions, countries or grading cultures.</li>
+                <li><strong>Correlation is not causation.</strong> The long pre-ChatGPT rise and the 2020 pandemic jump mean AI cannot explain the whole trend.</li>
+                <li>Course mix changes over time. More online, graduate or differently assessed courses can move averages even if standards within each course stay fixed.</li>
+                <li>Section averages hide individual students. A course averaging 3.6 can still contain C grades.</li>
+                <li>The ACS values are survey estimates. Their published margins of error are not carried into the map, so very small state-to-state differences should not be over-interpreted.</li>
+                <li>The map shows where degree holders live in 2024, not where they studied or what their degree earns.</li>
+            </ul>
+
+            <div class="caveat">
+                <h3>How to read our claims</h3>
+                <p>
+                    We treat a pattern as stronger when it appears across years, levels, formats and
+                    subjects, and weaker when it depends on one comparison or one place. That is why the
+                    site shows denominators, before/after years, distributions and caveats alongside the
+                    headline numbers: the goal is not only to persuade, but to let the reader check the
+                    reasoning.
+                </p>
+            </div>
+        </section>
+
     </main>
 
     <footer class="site-footer">
         <img src="logo_verticale_COLORE.png" alt="University of Genoa logo" class="project-logo">
         <div class="footer-text">
-            <p><strong>M+Mints</strong>: Mehrsa Malek Zadeh Amoli, Amirhossein Mahdinejad, Mohammad Hashemi</p>
+            <p>
+                <strong>M+Mints</strong><br>
+                Amirhossein Mahdinejad &mdash; data preprocessing, back-end and front-end development<br>
+                Mehrsa Malek Zadeh Amoli &mdash; documentation and front-end development<br>
+                Mohammad Hashemi &mdash; prompt and front-end development
+            </p>
             <p>Data Visualization course, University of Genoa, 2026</p>
             <p>
                 Data: <a href="https://github.com/wadefagen/datasets/tree/main/gpa">UIUC GPA dataset</a>

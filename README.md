@@ -4,18 +4,21 @@
 
 Live site: https://m-plus-mints.github.io/
 
+Data sources: [University of Illinois GPA dataset](https://github.com/wadefagen/datasets/tree/main/gpa) (Wade Fagen-Ulmschneider, from University of Illinois public releases) and U.S. Census Bureau American Community Survey 2024 1-year estimates, [table B15003](https://data.census.gov/table/ACSDT1Y2024.B15003), retrieved via Census Reporter. The website's Methodology section documents cleaning, assumptions, processing and limitations.
+
 ## Structure
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page: homepage (title, subtitle, introduction, footer), sections 2, 3 and 4 |
+| `index.html` | The page: header, introduction, sections 2–4, conclusion/verdict, methodology, footer |
 | `style.css` | All styling, including chart colours (SVG uses CSS classes only, no inline styles) |
 | `js/charts.js` | Shared chart helpers (tooltip, hover, legends) + the section 2 charts, D3.js v7 |
 | `js/distributions.js` | The section 3 charts |
 | `js/map.js` | The section 4 choropleth map (Albers USA projection) |
 | `scripts/prepare_map_data.py` | Builds `data/degree_by_state.json` from ACS table B15003 |
 | `data/*.json` | Small pre-aggregated data files the charts load |
-| `scripts/prepare_data.py` | Builds `data/*.json` from the raw UIUC GPA dataset |
+| `scripts/prepare_data.py` | Builds the grade/distribution `data/*.json` files from the raw UIUC GPA dataset |
+| `requirements.txt` | Python packages needed to rebuild the data (`pandas`, `numpy`) |
 
 ## Section 2 charts ("Comparing categories")
 
@@ -34,12 +37,15 @@ The smoothed curves are Gaussian kernel density estimates (bandwidth 0.07 GPA po
 
 ## Rebuilding the data
 
-The raw dataset (~12 MB, 110,326 rows) is not committed. The script downloads it into `data/raw/` (git-ignored):
+Install the Python dependencies, then run both preprocessing scripts from the repository root:
 
 ```bash
-pip install pandas
+pip install -r requirements.txt
 python scripts/prepare_data.py
+python scripts/prepare_map_data.py
 ```
+
+`prepare_data.py` downloads the raw UIUC GPA dataset (~12 MB, 110,326 rows) into `data/raw/` (git-ignored) if it is not already there, then writes the small pre-aggregated JSON files the charts load. `prepare_map_data.py` downloads ACS table B15003 through the Census Reporter API using `curl` (which must be installed and on your `PATH`) and writes `data/degree_by_state.json`. No values are imputed: both scripts aggregate the published counts/estimates as reported.
 
 ## Previewing locally
 
