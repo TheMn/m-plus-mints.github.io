@@ -16,6 +16,7 @@
  */
 
 const MAP_BINS = [28, 32, 36, 40, 44]; // thresholds -> map-0 … map-5
+const moe = row => `± ${row.moe_90_pct_points.toFixed(1)} pts`;
 const mapClass = v => `map-${MAP_BINS.filter(t => v >= t).length}`;
 
 function buildMapLegend() {
@@ -62,13 +63,14 @@ async function drawMap() {
             hoverOn(svg, marks.filter(m => m === d));
             showTip(event, `<div class="tt-title">${d.properties.name}</div>` +
                 (row
-                    ? `<div class="tt-row">Bachelor's degree or higher (25+)<span class="tt-value">${pct(row.bachelor_or_higher_pct)}</span></div>`
+                    ? `<div class="tt-row">Bachelor's degree or higher (25+)<span class="tt-value">${pct(row.bachelor_or_higher_pct)}</span></div>` +
+                      `<div class="tt-row">Margin of error (90% confidence)<span class="tt-value">${moe(row)}</span></div>`
                     : `<div class="tt-row">No data</div>`));
         })
         .on("mouseleave", () => hoverOff(svg));
 
-    addTable("#chart-map", ["State", "Bachelor's degree or higher, age 25+"],
-        data.states.map(d => [d.state, pct(d.bachelor_or_higher_pct)]));
+    addTable("#chart-map", ["State", "Bachelor's degree or higher, age 25+", "Margin of error (90% confidence)"],
+        data.states.map(d => [d.state, pct(d.bachelor_or_higher_pct), moe(d)]));
 }
 
 buildMapLegend();

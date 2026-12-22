@@ -81,7 +81,8 @@ from the purple A-grade share, because it is a different measure) means more gra
 - **Data:** U.S. Census Bureau, American Community Survey 2024 1-year,
   table B15003 (educational attainment, population 25+), retrieved via the
   Census Reporter API. Bachelor's or higher = B15003_022E+_023E+_024E+_025E
-  over _001E. Rebuild with `python scripts/prepare_map_data.py`.
+  over _001E, with 90% margins of error derived from the published ones.
+  Rebuild with `python scripts/prepare_map_data.py`.
 - **Shapes:** U.S. Census Bureau cartographic boundaries via the
   [us-atlas](https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json)
   package (CDN), decoded with topojson-client (CDN).
