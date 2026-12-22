@@ -177,7 +177,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* With JavaScript one section shows at a time; without it they all do. */
 .has-tabs main > section:not(.is-active) { display: none; }
 main > section { padding: clamp(32px, 4vw, 64px) var(--gutter); }
-main > section:focus { outline: none; }
+main > section:focus, [data-nav]:focus { outline: none; }
 
 /* ===== Hero ===== */
 .hero {
@@ -218,6 +218,52 @@ main > section:focus { outline: none; }
 .hero-note { min-height: 1.6em; }
 .hero-source { color: var(--field-muted); font-size: 0.9rem; }
 
+/* ===== Side panel: "On this page" ===== */
+.section-body { position: relative; }
+.side-panel { margin-bottom: 28px; }
+.side-panel summary { display: flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--heading); cursor: pointer; }
+.side-panel summary::after { content: ""; width: 8px; height: 8px; margin-left: 12px; border: solid; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.side-panel details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.side-list { position: relative; border-left: 3px solid var(--rule); }
+.side-list ol { list-style: none; margin: 0; padding: 0; }
+.side-list a { display: flex; align-items: center; min-height: 44px; padding: 4px 0 4px 18px; color: var(--text-muted); text-decoration: none; line-height: 1.3; }
+.side-list a:hover { color: var(--text); }
+.side-list a.is-here { color: var(--heading); font-weight: 500; }
+.side-fill { position: absolute; left: -3px; top: 0; width: 3px; background: var(--year-2019); transition: height 250ms; }
+
+@media (min-width: 1200px) {
+    :root { --gutter: clamp(28px, 2.5vw, 64px); }
+    /* On the right, room for the back-to-top button, so it never covers text. */
+    .section-body { padding-left: 212px; padding-right: max(0px, 68px - var(--gutter)); }
+    .to-top { right: 10px; }
+    .side-panel { position: absolute; inset: 0 auto 0 0; width: 180px; margin: 0; }
+    .side-panel details { position: sticky; top: 92px; max-height: calc(100vh - 108px); overflow-y: auto; }
+    .side-panel summary { pointer-events: none; }
+    .side-panel summary::after { display: none; }
+    .side-list a { font-size: 0.95rem; }
+}
+
+/* ===== Back to top: always within reach ===== */
+.to-top {
+    display: none;
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 15;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid var(--field);
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--field);
+    box-shadow: 0 4px 14px rgb(20 8 45 / 0.3);
+}
+.has-tabs .to-top { display: grid; }
+.to-top:hover { background: var(--field-text); }
+.to-top svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
 /* ===== Section layout ===== */
 .section-head {
     display: grid;
@@ -228,7 +274,7 @@ main > section:focus { outline: none; }
 .section-subtitle { font-size: 1.2rem; line-height: 1.45; margin: 14px 0 0; color: var(--text-muted); }
 .section-text > p { max-width: 70ch; }
 .section-text > p:last-child { margin-bottom: 0; }
-main > section > .section-head:not(:first-child) { margin-top: clamp(28px, 3vw, 48px); }
+.chart-grid + .section-head { margin-top: clamp(28px, 3vw, 48px); }
 .team-note { max-width: 70ch; margin-bottom: 20px; }
 
 .chapters-title { margin: 0 0 16px; }
@@ -256,6 +302,13 @@ main > section > .section-head:not(:first-child) { margin-top: clamp(28px, 3vw, 
 
 .findings li { padding: 24px; border-radius: 14px; background: var(--surface); }
 .findings strong { display: block; font: 700 1.3rem/1.2 var(--slab); color: var(--heading); margin-bottom: 10px; }
+.findings .chart { margin-bottom: 14px; }
+.findings strong { text-wrap: balance; }
+.pair-track { stroke: var(--rule); stroke-width: 10px; stroke-linecap: round; }
+.pair-link { fill: var(--axis-strong); }
+.fill-early { fill: var(--grade-c); }
+.chart .pair-value { font: 700 28px var(--slab); fill: var(--heading); }
+.chart .pair-name { font-size: 15px; }
 .closing { columns: 2; column-gap: clamp(32px, 5vw, 88px); }
 .closing p { break-inside: avoid; }
 
@@ -351,6 +404,8 @@ main > section > .section-head:not(:first-child) { margin-top: clamp(28px, 3vw, 
 .chart .panel-title { fill: var(--text); font-size: 15px; font-weight: 500; }
 .chart .annotation { fill: var(--text); }
 .chart .axis-title { font-size: 12.5px; }
+/* The three half-width charts are drawn smaller, so their text is set larger. */
+#chart-stacked text, #chart-level text, #chart-format text { font-size: 15px; }
 .annotation-line { stroke: var(--text-muted); stroke-width: 1px; }
 .axis path, .axis line, .grid line { stroke: var(--rule); }
 .axis .domain, .grid .domain { display: none; }
@@ -412,10 +467,27 @@ path.fan-median { fill: none; stroke: var(--grade-a); stroke-width: 2.5px; strok
 .chart .is-dimmed { opacity: 0.12; }
 .hit { fill: transparent; }
 
-/* Charts draw in from the left the first time their tab opens. */
-@media (prefers-reduced-motion: no-preference) {
-    .chart svg { animation: draw-in 800ms cubic-bezier(0.3, 0, 0.2, 1); }
-    @keyframes draw-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Chart entrances: marks wait in their first frame until the chart is on screen (.is-in).
+ * After playing, nothing is left on the mark, so hover and filters work as usual. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    [class*="enter-"] {
+        transform-box: fill-box;
+        animation: 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms) backwards paused;
+    }
+    .is-in [class*="enter-"] { animation-play-state: running; }
+    .enter-up    { animation-name: enter-up; transform-origin: center bottom; }
+    .enter-right { animation-name: enter-side; transform-origin: left center; }
+    .enter-left  { animation-name: enter-side; transform-origin: right center; }
+    .enter-pop   { animation-name: enter-pop; transform-origin: center; animation-duration: 350ms; }
+    .enter-fade  { animation-name: enter-fade; animation-duration: 450ms; }
+    .enter-wipe  { animation-name: enter-wipe; animation-duration: 1000ms; }
+    .enter-line  { animation-name: enter-line; animation-duration: 1300ms; }
+    @keyframes enter-up   { from { transform: scaleY(0); } }
+    @keyframes enter-side { from { transform: scaleX(0); } }
+    @keyframes enter-pop  { from { transform: scale(0); } }
+    @keyframes enter-fade { from { opacity: 0; } }
+    @keyframes enter-wipe { from { clip-path: inset(-10px 100% -10px -10px); } to { clip-path: inset(-10px); } }
+    @keyframes enter-line { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -476,8 +548,8 @@ path.fan-median { fill: none; stroke: var(--grade-a); stroke-width: 2.5px; strok
     #chart-waffle text { font-size: 17px; }
     #chart-map text { font-size: 28px; }
     /* Dense charts keep a readable size and scroll sideways inside their card. */
-    .chart:not(#chart-waffle, #chart-map) svg { min-width: 600px; }
-    .chart:is(#chart-heatmap, #chart-dumbbell, #chart-fan, #chart-ridgeline, #chart-violin, #chart-boxplot) svg { min-width: 700px; }
+    .chart-block .chart:not(#chart-waffle, #chart-map) svg { min-width: 600px; }
+    .chart-block .chart:is(#chart-heatmap, #chart-dumbbell, #chart-fan, #chart-ridgeline, #chart-violin, #chart-boxplot) svg { min-width: 700px; }
     .swipe-hint.is-needed { display: block; margin: 8px 0 0; color: var(--text-muted); font-size: 0.9rem; }
     .site-footer { flex-direction: column; align-items: flex-start; }
 }
@@ -485,5 +557,6 @@ path.fan-median { fill: none; stroke: var(--grade-a); stroke-width: 2.5px; strok
 /* Printing: every section, no controls */
 @media print {
     .has-tabs main > section:not(.is-active) { display: block; }
-    .site-header, .pager, .hero-controls, .data-table { display: none; }
+    .site-header, .side-panel, .to-top, .pager, .hero-controls, .data-table { display: none; }
+    .section-body { padding-left: 0; padding-right: 0; }
 }

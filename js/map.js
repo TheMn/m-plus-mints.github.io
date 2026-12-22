@@ -45,7 +45,11 @@ async function drawMap() {
             const row = byFips.get(d.id);
             return `mark ${row ? mapClass(row.bachelor_or_higher_pct) : "map-nodata"}`;
         })
-        .attr("d", path);
+        .attr("d", path)
+        .call(animate, "fade", d => {  // from the lowest share to the highest
+            const row = byFips.get(d.id);
+            return row ? Math.max(0, row.bachelor_or_higher_pct - 24) * 45 : 0;
+        });
 
     // A thin outer edge keeps the palest states distinct from the card.
     svg.append("path").attr("class", "map-coast").attr("d", path(topojson.mesh(us, us.objects.states, (a, b) => a === b)));
