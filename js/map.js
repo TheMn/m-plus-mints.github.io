@@ -8,20 +8,20 @@
  * projection made for the United States. Equal-area matters for a
  * choropleth: states keep their true relative areas, so big states do
  * not look more important than they are, and Alaska/Hawaii are shown
- * as insets. Colours come from CSS classes in style.css (heat-0..5),
- * the same sequential blue as the section 2 heatmap: no inline styles.
+ * as insets. Colours come from CSS classes in style.css (map-0..5):
+ * green, because this is a different measure from the purple A-grade
+ * share in section 2. No inline styles.
  * Shared helpers (tip, showTip, moveTip, hideTip, makeSvg, hoverOn,
  * hoverOff, pct) come from js/charts.js, loaded before this file.
  */
 
-const MAP_BINS = [28, 32, 36, 40, 44]; // thresholds -> heat-0 … heat-5
-const mapClass = v => `heat-${MAP_BINS.filter(t => v >= t).length}`;
+const MAP_BINS = [28, 32, 36, 40, 44]; // thresholds -> map-0 … map-5
+const moe = row => `± ${row.moe_90_pct_points.toFixed(1)} pts`;
+const mapClass = v => `map-${MAP_BINS.filter(t => v >= t).length}`;
 
 function buildMapLegend() {
     const labels = ["under 28%", "28–32%", "32–36%", "36–40%", "40–44%", "44% or more"];
-    d3.select('[data-legend="map"]').selectAll(".legend-item").data(labels).join("span")
-        .attr("class", "legend-item")
-        .html((label, i) => `<span class="swatch heat-${i}"></span>${label}`);
+    drawLegend(document.querySelector('[data-legend="map"]'), labels.map((label, i) => ({ cls: `map-${i}`, label })));
 }
 
 async function drawMap() {
@@ -36,25 +36,25 @@ async function drawMap() {
     const width = 820, height = 500;
     const svg = makeSvg("#chart-map", width, height,
         "Map of the United States: share of adults aged 25 and over with a bachelor's degree or higher, by state, 2024");
-    const projection = d3.geoAlbersUsa().fitExtent([[8, 8], [width - 8, height - 8]],
+    const projection = d3.geoAlbersUsa().fitExtent([[8, 40], [width - 8, height - 8]],
         { type: "FeatureCollection", features: states });
     const path = d3.geoPath(projection);
 
     const marks = svg.append("g").selectAll("path").data(states).join("path")
         .attr("class", d => {
             const row = byFips.get(d.id);
-            return `mark map-state ${row ? mapClass(row.bachelor_or_higher_pct) : "map-nodata"}` +
-                (d.properties.name === "Illinois" ? " map-illinois" : "");
+            return `mark ${row ? mapClass(row.bachelor_or_higher_pct) : "map-nodata"}`;
         })
         .attr("d", path);
 
     svg.append("path").attr("class", "map-borders").attr("d", path(borders));
 
-    // Label Illinois, the state sections 2–3 are about.
+    // Outline and label Illinois, the state sections 2–3 are about. The label sits off the map, in clear space.
     const illinois = states.find(d => d.properties.name === "Illinois");
     const [ix, iy] = path.centroid(illinois);
-    svg.append("text").attr("class", "annotation map-label")
-        .attr("x", ix + 10).attr("y", iy - 8)
+    svg.append("path").attr("class", "map-outline").attr("d", path(illinois));
+    svg.append("line").attr("class", "map-leader").attr("x1", ix).attr("x2", ix).attr("y1", 34).attr("y2", path.bounds(illinois)[0][1]);
+    svg.append("text").attr("class", "value-label").attr("x", ix).attr("y", 26).attr("text-anchor", "middle")
         .text(`Illinois ${pct(byFips.get(illinois.id).bachelor_or_higher_pct)}`);
 
     marks
@@ -63,11 +63,19 @@ async function drawMap() {
             hoverOn(svg, marks.filter(m => m === d));
             showTip(event, `<div class="tt-title">${d.properties.name}</div>` +
                 (row
-                    ? `<div class="tt-row">Bachelor's degree or higher (25+)<span class="tt-value">${pct(row.bachelor_or_higher_pct)}</span></div>`
+                    ? `<div class="tt-row">Bachelor's degree or higher (25+)<span class="tt-value">${pct(row.bachelor_or_higher_pct)}</span></div>` +
+                      `<div class="tt-row">Margin of error (90% confidence)<span class="tt-value">${moe(row)}</span></div>`
                     : `<div class="tt-row">No data</div>`));
         })
         .on("mouseleave", () => hoverOff(svg));
+
+    addTable("#chart-map", ["State", "Bachelor's degree or higher, age 25+", "Margin of error (90% confidence)"],
+        data.states.map(d => [d.state, pct(d.bachelor_or_higher_pct), moe(d)]));
 }
 
 buildMapLegend();
-drawMap();
+whenTabOpens("map", () => drawMap().catch(err => {
+    console.error(err);
+    d3.select("#chart-map").append("p").attr("class", "chart-note")
+        .text("The map could not be loaded. If you opened this file directly, serve the folder over HTTP instead.");
+}));
