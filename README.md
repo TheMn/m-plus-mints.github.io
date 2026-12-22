@@ -10,15 +10,25 @@ Data sources: [University of Illinois GPA dataset](https://github.com/wadefagen/
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page: header, introduction, sections 2–4, conclusion/verdict, methodology, footer |
+| `index.html` | The page: header with tabs, hero, introduction, sections 2–4, conclusion/verdict, methodology, footer |
 | `style.css` | All styling, including chart colours (SVG uses CSS classes only, no inline styles) |
-| `js/charts.js` | Shared chart helpers (tooltip, hover, legends) + the section 2 charts, D3.js v7 |
+| `js/ui.js` | Page behaviour: tabs, light/dark theme, legend filters, data tables |
+| `js/hero.js` | The 100-square picture on the home tab, with its year slider |
+| `js/charts.js` | Shared chart helpers (tooltip, hover, legend entries) + the section 2 charts, D3.js v7 |
 | `js/distributions.js` | The section 3 charts |
 | `js/map.js` | The section 4 choropleth map (Albers USA projection) |
 | `scripts/prepare_map_data.py` | Builds `data/degree_by_state.json` from ACS table B15003 |
 | `data/*.json` | Small pre-aggregated data files the charts load |
 | `scripts/prepare_data.py` | Builds the grade/distribution `data/*.json` files from the raw UIUC GPA dataset |
 | `requirements.txt` | Python packages needed to rebuild the data (`pandas`, `numpy`) |
+
+## Design
+
+- **Tabs:** each course assignment has its own tab (Comparing categories, Time & distributions, Map), between Home and Verdict / Methodology. A tab is a normal `#section` link, so it can be bookmarked and the Back button works. Without JavaScript the page is one long scroll.
+- **Colour:** purple and green, defined once as tokens at the top of `style.css`; the dark theme only redefines those tokens. Purple shades mean the share of A grades, green vs purple means 2019 vs 2025, and green shades mean the share of degree holders on the map. The 2019/2025 pair and the four grade shades were checked for colour-blind separation and contrast in both themes.
+- **Typography:** Roboto Slab for headings, Fira Sans for text; body text 17px, at most about 70 characters a line.
+- **Interaction:** tooltips on every chart, legend entries that single out one group when pressed, a year slider on the home tab, and a "Show the numbers" table under every chart.
+- **Performance and motion:** a tab's data is loaded and its charts drawn only when the tab is first opened. Animations are off for readers who ask their device for reduced motion.
 
 ## Section 2 charts ("Comparing categories")
 
@@ -61,8 +71,8 @@ Then open http://localhost:8000.
 
 Choropleth map of the share of adults aged 25+ with a bachelor's degree or
 higher, by U.S. state, 2024. Illinois is outlined to connect with sections
-2–3. Darker (heat-0 … heat-5, same sequential blue as the section 2 heatmap)
-means more graduates: Massachusetts 48.3%, Illinois 39.2%, West Virginia
+2–3. Stronger green (map-0 … map-5; a different hue
+from the purple A-grade share, because it is a different measure) means more graduates: Massachusetts 48.3%, Illinois 39.2%, West Virginia
 24.4% (District of Columbia 65.5%, a city, not compared with states).
 
 - **Projection:** Albers USA (`d3.geoAlbersUsa`), an equal-area conic

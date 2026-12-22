@@ -52,6 +52,11 @@ function makeSvg(id, width, height, label) {
         .attr("aria-label", label);
 }
 
+/* Axis title with its unit, in the chart's own text style. */
+function axisTitle(svg, text, x, y, anchor = "start") {
+    svg.append("text").attr("class", "axis-title").attr("x", x).attr("y", y).attr("text-anchor", anchor).text(text);
+}
+
 /* Horizontal bar, rounded (4px) at the data end, square at the baseline. */
 function hBarPath(x0, x1, y, h, r = 4) {
     r = Math.min(r, (x1 - x0) / 2, h / 2);
@@ -90,10 +95,7 @@ function buildLegends() {
         ],
     };
     d3.selectAll(".legend").each(function () {
-        const items = defs[this.dataset.legend] || [];
-        d3.select(this).selectAll(".legend-item").data(items).join("span")
-            .attr("class", "legend-item")
-            .html(d => `<span class="swatch ${d.cls}${d.dot ? " dot" : ""}${d.line ? " line" : ""}"></span>${d.label}`);
+        if (defs[this.dataset.legend]) drawLegend(this, defs[this.dataset.legend]);
     });
 }
 
@@ -137,13 +139,14 @@ function drawWaffle(data) {
         g.append("text").attr("class", "value-label").attr("x", 0).attr("y", size + 24)
             .text(`${a} of 100 grades are an A`);
     });
+    addTable("#chart-waffle", ["Year", ...BANDS.map(b => BAND_LABEL[b])], data.map(d => [d.year, ...BANDS.map(b => pct(d[b]))]));
 }
 
 /* ---------- Chart 2: 100% stacked bar (grades by year) ---------- */
 
 function drawStacked(data) {
     const m = { top: 46, right: 8, bottom: 28, left: 44 };
-    const width = 760, height = 380;
+    const width = 600, height = 380;
     const svg = makeSvg("#chart-stacked", width, height,
         "100% stacked bar chart: grade bands per year, 2006 to 2025");
 
@@ -157,6 +160,8 @@ function drawStacked(data) {
         .call(g => g.selectAll("text").attr("x", -6));
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${height - m.bottom})`)
         .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat(d => `’${String(d).slice(2)}`));
+
+    axisTitle(svg, "Share of letter grades (%)", 0, 14);
 
     // Annotations: pandemic and ChatGPT launch.
     const notes = [
@@ -201,13 +206,15 @@ function drawStacked(data) {
         })
         .on("mousemove", moveTip)
         .on("mouseleave", () => hoverOff(svg));
+
+    addTable("#chart-stacked", ["Year", ...BANDS.map(b => BAND_LABEL[b])], data.map(d => [d.year, ...BANDS.map(b => pct(d[b]))]));
 }
 
 /* ---------- Chart 3: Grouped bar (course level) ---------- */
 
 function drawGrouped(data) {
-    const m = { top: 12, right: 8, bottom: 30, left: 44 };
-    const width = 760, height = 320;
+    const m = { top: 32, right: 8, bottom: 30, left: 44 };
+    const width = 600, height = 340;
     const svg = makeSvg("#chart-level", width, height,
         "Grouped bar chart: share of A grades by course level, 2019 vs 2025");
 
@@ -224,6 +231,8 @@ function drawGrouped(data) {
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${height - m.bottom})`)
         .call(d3.axisBottom(x0).tickSize(0).tickPadding(10));
 
+    axisTitle(svg, "Share of A grades (%)", 0, 14);
+
     const groups = svg.append("g").selectAll("g").data(data).join("g")
         .attr("transform", d => `translate(${x0(d.level)},0)`);
 
@@ -239,26 +248,30 @@ function drawGrouped(data) {
         })
         .on("mousemove", moveTip)
         .on("mouseleave", () => hoverOff(svg));
+
+    addTable("#chart-level", ["Course level", "2019", "2025", "Change"], data.map(d => [d.level, pct(d["2019"]), pct(d["2025"]), pts(d["2025"] - d["2019"])]));
 }
 
 /* ---------- Chart 4: Bar (course format) ---------- */
 
 function drawBar(data) {
     data = data.slice().sort((a, b) => b.shareA - a.shareA);
-    const m = { top: 8, right: 56, bottom: 28, left: 96 };
-    const row = 40, width = 760, height = m.top + m.bottom + row * data.length;
+    const m = { top: 8, right: 56, bottom: 48, left: 88 };
+    const row = 66, width = 600, height = m.top + m.bottom + row * data.length;
     const svg = makeSvg("#chart-format", width, height,
         "Bar chart: share of A grades by course format in 2025");
 
     const y = d3.scaleBand().domain(data.map(d => d.format)).range([m.top, height - m.bottom]).padding(0.3);
     const x = d3.scaleLinear().domain([0, 100]).range([m.left, width - m.right]);
-    const bh = Math.min(24, y.bandwidth());
+    const bh = Math.min(28, y.bandwidth());
 
     svg.append("g").attr("class", "grid").attr("transform", `translate(0,${height - m.bottom})`)
         .call(d3.axisBottom(x).tickValues([0, 25, 50, 75, 100]).tickSize(-(height - m.top - m.bottom)).tickFormat(d => `${d}%`))
         .call(g => g.selectAll("text").attr("y", 10));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.left},0)`)
         .call(d3.axisLeft(y).tickSize(0).tickPadding(10));
+
+    axisTitle(svg, "Share of A grades (%)", m.left, height - 6);
 
     const bars = svg.append("g").selectAll("g").data(data).join("g").attr("class", "mark");
     bars.append("path").attr("class", "fill-bar")
@@ -278,6 +291,8 @@ function drawBar(data) {
         })
         .on("mousemove", moveTip)
         .on("mouseleave", () => hoverOff(svg));
+
+    addTable("#chart-format", ["Course format", "A grades, 2025", "Letter grades given"], data.map(d => [d.format, pct(d.shareA), d3.format(",")(d.graded)]));
 }
 
 /* ---------- Chart 5: Heatmap (subject x year) ---------- */
@@ -287,8 +302,8 @@ function drawHeatmap(data) {
     const last = years[years.length - 1];
     const subjects = data.filter(d => d.year === last).sort((a, b) => b.shareA - a.shareA).map(d => d.subject);
 
-    const m = { top: 8, right: 8, bottom: 28, left: 196 };
-    const cellH = 24, width = 760, height = m.top + m.bottom + cellH * subjects.length;
+    const m = { top: 8, right: 8, bottom: 28, left: 210 };
+    const cellH = 28, width = 760, height = m.top + m.bottom + cellH * subjects.length;
     const svg = makeSvg("#chart-heatmap", width, height,
         "Heatmap: share of A grades by subject and year, 2006 to 2025");
 
@@ -312,14 +327,20 @@ function drawHeatmap(data) {
         })
         .on("mousemove", moveTip)
         .on("mouseleave", () => hoverOff(svg));
+
+    const share = d3.index(data, d => d.subject, d => d.year);
+    addTable("#chart-heatmap", ["Subject", ...years], subjects.map(s => [s, ...years.map(yr => {
+        const cell = share.get(s).get(yr);
+        return cell ? pct(cell.shareA) : "no data";
+    })]));
 }
 
 /* ---------- Chart 6 (extra): Dumbbell (subject, 2019 vs 2025) ---------- */
 
 function drawDumbbell(data) {
     data = data.map(d => ({ ...d, change: d["2025"] - d["2019"] })).sort((a, b) => b.change - a.change);
-    const m = { top: 8, right: 70, bottom: 28, left: 196 };
-    const row = 30, width = 760, height = m.top + m.bottom + row * data.length;
+    const m = { top: 8, right: 70, bottom: 48, left: 210 };
+    const row = 32, width = 760, height = m.top + m.bottom + row * data.length;
     const svg = makeSvg("#chart-dumbbell", width, height,
         "Dumbbell plot: share of A grades by subject, 2019 vs 2025");
 
@@ -331,6 +352,8 @@ function drawDumbbell(data) {
         .call(g => g.selectAll("text").attr("y", 10));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.left},0)`)
         .call(d3.axisLeft(y).tickSize(0).tickPadding(10));
+
+    axisTitle(svg, "Share of A grades (%); label: change in percentage points", m.left, height - 6);
 
     const rows = svg.append("g").selectAll("g").data(data).join("g").attr("class", "mark")
         .attr("transform", d => `translate(0,${y(d.subject) + y.bandwidth() / 2})`);
@@ -352,13 +375,15 @@ function drawDumbbell(data) {
         })
         .on("mousemove", moveTip)
         .on("mouseleave", () => hoverOff(svg));
+
+    addTable("#chart-dumbbell", ["Subject", "2019", "2025", "Change"], data.map(d => [d.subject, pct(d["2019"]), pct(d["2025"]), pts(d.change)]));
 }
 
 /* ---------- Load data and draw ---------- */
 
 buildLegends();
 
-Promise.all([
+whenTabOpens("grades", () => Promise.all([
     d3.json("data/waffle.json"),
     d3.json("data/grades_by_year.json"),
     d3.json("data/a_by_level.json"),
@@ -376,4 +401,4 @@ Promise.all([
     console.error(err);
     d3.selectAll("#grades .chart").append("p").attr("class", "chart-note")
         .text("The chart data could not be loaded. If you opened this file directly, serve the folder over HTTP instead.");
-});
+}));

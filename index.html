@@ -9,122 +9,183 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <script>
+        // Before first paint: pick the theme and switch the tabs on (without JS the page is one long scroll).
+        (function (root) {
+            var saved = null;
+            try { saved = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+            root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            root.classList.add("has-tabs");
+        })(document.documentElement);
+    </script>
 </head>
 <body>
 
+    <a class="skip-link" href="#content">Skip to content</a>
+
     <header class="site-header">
-        <p class="kicker">Data Visualization &middot; University of Genoa &middot; 2026</p>
-        <h1>How AI Is Changing the Value of Grades and Degrees</h1>
-        <p class="subtitle">Now that AI can do much of the work that grades and degrees are supposed to certify, are they still worth what they used to be?</p>
-        <p class="byline">
-            Team M+Mints<br>
-            Amirhossein Mahdinejad &mdash; data preprocessing, back-end and front-end development<br>
-            Mehrsa Malek Zadeh Amoli &mdash; documentation and front-end development<br>
-            Mohammad Hashemi &mdash; prompt and front-end development
-        </p>
+        <a class="brand" href="#introduction">M<span>+</span>Mints</a>
+        <nav class="tabs" aria-label="Sections">
+            <a href="#introduction">Home</a>
+            <a href="#grades">Comparing categories</a>
+            <a href="#distributions">Time &amp; distributions</a>
+            <a href="#map">Map</a>
+            <a href="#conclusion">Verdict</a>
+            <a href="#methodology">Methodology</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
     </header>
 
-    <main>
+    <main id="content">
 
         <!-- ============ SECTION 1: INTRODUCTION ============ -->
-        <section id="introduction">
-            <h2>1. Introduction</h2>
-            <p>
-                Since ChatGPT arrived in November 2022, a chatbot can write an essay, solve a problem set or
-                debug a program in seconds. Those are exactly the tasks that university grades are meant to
-                measure, and that a degree is meant to certify to an employer.
-            </p>
-            <p>
-                This site is written for <strong>students who are about to choose whether to go to university
-                and what to study</strong>, mainly final-year high school students. Their question is simple:
-                is the thing I am about to spend four years on still worth it? Every chart is meant to be
-                readable without a statistics background.
-            </p>
-            <p>
-                The project was developed collaboratively: all three team members discussed and decided
-                together which datasets and charts best served the story, and all three contributed to the
-                front-end development. Amirhossein mainly led the data preprocessing and back-end work,
-                Mehrsa mainly worked on documentation, and Mohammad mainly worked
-                on prompt development.
-            </p>
-            <p>We follow the question through four steps:</p>
+        <section id="introduction" class="is-active">
+            <div class="hero">
+                <div class="hero-text">
+                    <p class="kicker">Data Visualization &middot; University of Genoa &middot; 2026</p>
+                    <h1>How AI Is Changing the Value of Grades and Degrees</h1>
+                    <p class="subtitle">Now that AI can do much of the work that grades and degrees are supposed to certify, are they still worth what they used to be?</p>
+                    <p class="key-message">
+                        At one large U.S. university, A grades went from 46 to 71 in every 100. Most of that
+                        climb happened before ChatGPT existed, so AI cannot be the whole story.
+                    </p>
+                    <p class="byline">Team M+Mints: Amirhossein Mahdinejad, Mehrsa Malek Zadeh Amoli, Mohammad Hashemi</p>
+                </div>
+                <figure class="hero-figure">
+                    <div id="chart-hero"></div>
+                    <figcaption>
+                        <span class="hero-count"><output id="hero-count" for="hero-year">71</output> of 100 grades were an A in <span id="hero-year-label">2025</span></span>
+                        <span class="hero-note" id="hero-note">&nbsp;</span>
+                        <span class="hero-controls">
+                        <button type="button" id="hero-play">Replay</button>
+                        <input type="range" id="hero-year" min="2006" max="2025" value="2025" step="1" aria-label="Year">
+                        </span>
+                        <span class="hero-source">University of Illinois Urbana-Champaign, all letter grades, Spring and Fall terms</span>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="section-head">
+                <div class="section-title">
+                    <h2>1. Introduction</h2>
+                </div>
+                <div class="section-text">
+                    <p>
+                        Since ChatGPT arrived in November 2022, a chatbot can write an essay, solve a problem set or
+                        debug a program in seconds. Those are exactly the tasks that university grades are meant to
+                        measure, and that a degree is meant to certify to an employer.
+                    </p>
+                    <p>
+                        This site is written for <strong>students who are about to choose whether to go to university
+                        and what to study</strong>, mainly final-year high school students. Their question is simple:
+                        is the thing I am about to spend four years on still worth it? Every chart is meant to be
+                        readable without a statistics background.
+                    </p>
+                    <p>
+                        We use United States data, where public sources are richest. Throughout, we also check
+                        &ldquo;suspects&rdquo; other than AI &mdash; especially the pandemic and a trend that began long
+                        before ChatGPT &mdash; so that the reader can weigh the evidence rather than jump to a cause.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="chapters-title">We follow the question through four steps</h3>
             <ol class="chapters">
-                <li><strong>The &ldquo;A&rdquo; that means less</strong>: how grade shares changed by year, level, format and subject.</li>
-                <li><strong>Squeezed against the ceiling</strong>: how the whole spread of course averages moved up and narrowed.</li>
-                <li><strong>Where a degree is common, and where it is rare</strong>: how degree attainment differs across U.S. states.</li>
-                <li><strong>The verdict</strong>: what changed, what was already changing, and what it means for someone choosing a degree.</li>
+                <li><a href="#grades"><span class="chapter-figure">46 &rarr; 71</span><strong>The &ldquo;A&rdquo; that means less</strong> How grade shares changed by year, level, format and subject.</a></li>
+                <li><a href="#distributions"><span class="chapter-figure">3.26 &rarr; 3.65</span><strong>Squeezed against the ceiling</strong> How the whole spread of course averages moved up and narrowed.</a></li>
+                <li><a href="#map"><span class="chapter-figure">24% to 48%</span><strong>Where a degree is common, and where it is rare</strong> How degree attainment differs across U.S. states.</a></li>
+                <li><a href="#conclusion"><span class="chapter-figure">So, worth it?</span><strong>The verdict</strong> What changed, what was already changing, and what it means for someone choosing a degree.</a></li>
             </ol>
-            <p>
-                We use United States data, where public sources are richest. Throughout, we also check
-                &ldquo;suspects&rdquo; other than AI &mdash; especially the pandemic and a trend that began long
-                before ChatGPT &mdash; so that the reader can weigh the evidence rather than jump to a cause.
-            </p>
+
+            <h3 class="chapters-title">Who did what</h3>
+             <p class="team-note">
+                 The project was developed collaboratively: all three team members discussed and decided
+                 together which datasets and charts best served the story, and all three contributed to the
+                 front-end development. Amirhossein mainly led the data preprocessing and back-end work,
+                 Mehrsa mainly worked on documentation, and Mohammad mainly worked
+                 on prompt development.
+             </p>
+            <ul class="team">
+                <li><strong>Amirhossein Mahdinejad</strong> Data preprocessing, back-end and front-end development</li>
+                <li><strong>Mehrsa Malek Zadeh Amoli</strong> Documentation and front-end development</li>
+                <li><strong>Mohammad Hashemi</strong> Prompt and front-end development</li>
+            </ul>
+
+            <nav class="pager" aria-label="Previous and next section"><a class="pager-next" href="#grades"><small>Next</small>Comparing categories</a></nav>
         </section>
 
         <!-- ============ SECTION 2: COMPARING CATEGORIES ============ -->
         <section id="grades">
-            <h2>2. The &ldquo;A&rdquo; That Means Less</h2>
-            <p class="section-subtitle">How grades at the University of Illinois changed from 2006 to 2025, by year, course level, format and subject</p>
-            <p>
-                The University of Illinois Urbana-Champaign publishes the count of every letter grade, A+ to F,
-                given in every course section since 2005: more than 110,000 sections in total. We grouped the
-                grades into four bands (A, B, C, D/F) and compared them across categories. We use
-                <strong>2019</strong> as the &ldquo;before&rdquo; year (the last full year before both the
-                pandemic and ChatGPT) and <strong>2025</strong> as the &ldquo;after&rdquo; year.
-            </p>
+            <div class="section-head">
+                <div class="section-title">
+                    <h2>2. The &ldquo;A&rdquo; That Means Less</h2>
+                    <p class="section-subtitle">How grades at the University of Illinois changed from 2006 to 2025, by year, course level, format and subject</p>
+                </div>
+                <div class="section-text">
+                    <p>
+                        The University of Illinois Urbana-Champaign publishes the count of every letter grade, A+ to F,
+                        given in every course section since 2005: more than 110,000 sections in total. We grouped the
+                        grades into four bands (A, B, C, D/F) and compared them across categories. We use
+                        <strong>2019</strong> as the &ldquo;before&rdquo; year (the last full year before both the
+                        pandemic and ChatGPT) and <strong>2025</strong> as the &ldquo;after&rdquo; year.
+                    </p>
+                </div>
+            </div>
 
-            <!-- Chart 1: Waffle -->
-            <figure class="chart-block">
-                <h3>Out of every 100 grades, 71 are now an A</h3>
-                <p class="chart-note">Each square is 1% of all letter grades given at UIUC in that year (Spring and Fall terms).</p>
-                <div class="legend" data-legend="grades"></div>
-                <div id="chart-waffle" class="chart"></div>
-            </figure>
+            <div class="chart-grid">
+                <!-- Chart 1: Waffle -->
+                <figure class="chart-block">
+                    <h3>Out of every 100 grades, 71 are now an A</h3>
+                    <p class="chart-note">Each square is 1% of all letter grades given at UIUC in that year (Spring and Fall terms).</p>
+                    <div class="legend" data-legend="grades"></div>
+                    <div id="chart-waffle" class="chart"></div>
+                </figure>
 
-            <!-- Chart 2: 100% stacked bar -->
-            <figure class="chart-block">
-                <h3>The rise started long before ChatGPT</h3>
-                <p class="chart-note">
-                    Share of each grade band, per year. The A band grew steadily from 46% in 2006 to 58% in 2019,
-                    jumped during the 2020 pandemic, and has kept growing since.
-                </p>
-                <div class="legend" data-legend="grades"></div>
-                <div id="chart-stacked" class="chart"></div>
-            </figure>
+                <!-- Chart 2: 100% stacked bar -->
+                <figure class="chart-block">
+                    <h3>The rise started long before ChatGPT</h3>
+                    <p class="chart-note">
+                        Share of each grade band, per year. The A band grew steadily from 46% in 2006 to 58% in 2019,
+                        jumped during the 2020 pandemic, and has kept growing since.
+                    </p>
+                    <div class="legend" data-legend="grades"></div>
+                    <div id="chart-stacked" class="chart"></div>
+                </figure>
 
-            <!-- Chart 3: Grouped bar -->
-            <figure class="chart-block">
-                <h3>A grades are up at every course level</h3>
-                <p class="chart-note">Share of A grades (A+, A, A&minus;) by course level, 2019 vs 2025. The largest gains are in 200- and 300-level courses.</p>
-                <div class="legend" data-legend="years"></div>
-                <div id="chart-level" class="chart"></div>
-            </figure>
+                <!-- Chart 3: Grouped bar -->
+                <figure class="chart-block">
+                    <h3>A grades are up at every course level</h3>
+                    <p class="chart-note">Share of A grades (A+, A, A&minus;) by course level, 2019 vs 2025. The largest gains are in 200- and 300-level courses.</p>
+                    <div class="legend" data-legend="years"></div>
+                    <div id="chart-level" class="chart"></div>
+                </figure>
 
-            <!-- Chart 4: Bar -->
-            <figure class="chart-block">
-                <h3>Online courses give the most A grades</h3>
-                <p class="chart-note">Share of A grades by course format in 2025. Online courses, where coursework is done unsupervised, top the list.</p>
-                <div id="chart-format" class="chart"></div>
-            </figure>
+                <!-- Chart 4: Bar -->
+                <figure class="chart-block">
+                    <h3>Online courses give the most A grades</h3>
+                    <p class="chart-note">Share of A grades by course format in 2025. Online courses, where coursework is done unsupervised, top the list.</p>
+                    <div id="chart-format" class="chart"></div>
+                </figure>
 
-            <!-- Chart 5: Heatmap -->
-            <figure class="chart-block">
-                <h3>Every large subject is getting darker</h3>
-                <p class="chart-note">Share of A grades in twelve of the largest subjects, per year. Darker means more A grades.</p>
-                <div class="legend" data-legend="heat"></div>
-                <div id="chart-heatmap" class="chart"></div>
-            </figure>
+                <!-- Chart 5: Heatmap -->
+                <figure class="chart-block is-wide">
+                    <h3>Every large subject is filling up with A grades</h3>
+                    <p class="chart-note">Share of A grades in twelve of the largest subjects, per year. The stronger the purple, the more A grades.</p>
+                    <div class="legend" data-legend="heat"></div>
+                    <div id="chart-heatmap" class="chart"></div>
+                </figure>
 
-            <!-- Chart 6 (extra): Dumbbell -->
-            <figure class="chart-block">
-                <h3>Psychology, Accountancy and Finance moved the most</h3>
-                <p class="chart-note">Share of A grades by subject, 2019 vs 2025, sorted by the size of the change (in percentage points).</p>
-                <div class="legend" data-legend="years"></div>
-                <div id="chart-dumbbell" class="chart"></div>
-            </figure>
+                <!-- Chart 6 (extra): Dumbbell -->
+                <figure class="chart-block is-wide">
+                    <h3>Psychology, Accountancy and Finance moved the most</h3>
+                    <p class="chart-note">Share of A grades by subject, 2019 vs 2025, sorted by the size of the change (in percentage points).</p>
+                    <div class="legend" data-legend="years"></div>
+                    <div id="chart-dumbbell" class="chart"></div>
+                </figure>
+            </div>
 
             <div class="caveat">
                 <h3>What these charts do and do not show</h3>
@@ -136,73 +197,83 @@
                     whole. We return to that limit in the conclusion and methodology.
                 </p>
             </div>
+
+            <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#introduction"><small>Previous</small>Home</a><a class="pager-next" href="#distributions"><small>Next</small>Time &amp; distributions</a></nav>
         </section>
 
         <!-- ============ SECTION 3: TIME + DISTRIBUTIONS ============ -->
         <section id="distributions">
-            <h2>3. Squeezed Against the Ceiling</h2>
-            <p class="section-subtitle">How the whole spread of course grades moved up and narrowed between 2006 and 2025</p>
-            <p>
-                Counting A grades tells only part of the story. Here we give every course section at the University
-                of Illinois a single number: its <strong>average grade</strong> on the usual 0&ndash;4.0 scale
-                (4.0&nbsp;=&nbsp;A, 3.0&nbsp;=&nbsp;B, 2.0&nbsp;=&nbsp;C). That gives about 5,000 numbers a year, and we
-                look at how they are <em>spread out</em>: which averages are typical, which are rare, and how that changed over time.
-            </p>
-            <p>
-                The spread matters as much as the average. A grade is useful to a university or an employer when it
-                <strong>tells students apart</strong>. If almost every course hands out averages close to 4.0, there is
-                little room left at the top, and an A says less about who did the best work. That is what
-                &ldquo;squeezed against the ceiling&rdquo; means.
-            </p>
+            <div class="section-head">
+                <div class="section-title">
+                    <h2>3. Squeezed Against the Ceiling</h2>
+                    <p class="section-subtitle">How the whole spread of course grades moved up and narrowed between 2006 and 2025</p>
+                </div>
+                <div class="section-text">
+                    <p>
+                        Counting A grades tells only part of the story. Here we give every course section at the University
+                        of Illinois a single number: its <strong>average grade</strong> on the usual 0&ndash;4.0 scale
+                        (4.0&nbsp;=&nbsp;A, 3.0&nbsp;=&nbsp;B, 2.0&nbsp;=&nbsp;C). That gives about 5,000 numbers a year, and we
+                        look at how they are <em>spread out</em>: which averages are typical, which are rare, and how that changed over time.
+                    </p>
+                    <p>
+                        The spread matters as much as the average. A grade is useful to a university or an employer when it
+                        <strong>tells students apart</strong>. If almost every course hands out averages close to 4.0, there is
+                        little room left at the top, and an A says less about who did the best work. That is what
+                        &ldquo;squeezed against the ceiling&rdquo; means.
+                    </p>
+                </div>
+            </div>
 
-            <!-- Chart 1 (time): Fan chart -->
-            <figure class="chart-block">
-                <h3>The typical course average rose from 3.26 to 3.65</h3>
-                <p class="chart-note">
-                    Average grade of the median course section each year (Spring and Fall), with the band that holds the
-                    middle half and the middle 80% of all sections. The bottom of the band rose much faster than the top,
-                    which is already close to 4.0, so the band narrowed. Hover to read any year.
-                </p>
-                <div class="legend" data-legend="fan"></div>
-                <div id="chart-fan" class="chart"></div>
-            </figure>
+            <div class="chart-grid">
+                <!-- Chart 1 (time): Fan chart -->
+                <figure class="chart-block is-wide">
+                    <h3>The typical course average rose from 3.26 to 3.65</h3>
+                    <p class="chart-note">
+                        Average grade of the median course section each year (Spring and Fall), with the band that holds the
+                        middle half and the middle 80% of all sections. The bottom of the band rose much faster than the top,
+                        which is already close to 4.0, so the band narrowed. Hover or tap to read any year.
+                    </p>
+                    <div class="legend" data-legend="fan"></div>
+                    <div id="chart-fan" class="chart"></div>
+                </figure>
 
-            <!-- Chart 2 (extra: time + distribution): Ridgeline -->
-            <figure class="chart-block">
-                <h3>Every year the curve slides right and piles up near 4.0</h3>
-                <p class="chart-note">
-                    Each ridge is a smoothed histogram (a kernel density estimate) of all course averages in one year:
-                    the higher the ridge, the more courses have that average. The short dark line marks the median.
-                    The jump between 2019 and 2020 is the pandemic; the ridges after 2022 keep moving in the same direction.
-                    (Fewer than 1 in 500 course averages are below 2.0; they are left off the axis.)
-                </p>
-                <div class="legend" data-legend="ridge"></div>
-                <div id="chart-ridgeline" class="chart"></div>
-            </figure>
+                <!-- Chart 2 (extra: time + distribution): Ridgeline -->
+                <figure class="chart-block is-wide">
+                    <h3>Every year the curve slides right and piles up near 4.0</h3>
+                    <p class="chart-note">
+                        Each ridge is a smoothed histogram (a kernel density estimate) of all course averages in one year:
+                        the higher the ridge, the more courses have that average. The short vertical line marks the median.
+                        The jump between 2019 and 2020 is the pandemic; the ridges after 2022 keep moving in the same direction.
+                        (Fewer than 1 in 500 course averages are below 2.0; they are left off the axis.)
+                    </p>
+                    <div class="legend" data-legend="ridge"></div>
+                    <div id="chart-ridgeline" class="chart"></div>
+                </figure>
 
-            <!-- Chart 3 (distribution): Split violin -->
-            <figure class="chart-block">
-                <h3>Undergraduate courses moved most; graduate courses were already near the top</h3>
-                <p class="chart-note">
-                    Course averages by course level, 2019 (left half of each violin) vs 2025 (right half). The wider the
-                    shape, the more courses have that average. The thick white line is the median; the thin lines mark the
-                    middle half of courses.
-                </p>
-                <div class="legend" data-legend="violin"></div>
-                <div id="chart-violin" class="chart"></div>
-            </figure>
+                <!-- Chart 3 (distribution): Split violin -->
+                <figure class="chart-block is-wide">
+                    <h3>Undergraduate courses moved most; graduate courses were already near the top</h3>
+                    <p class="chart-note">
+                        Course averages by course level, 2019 (left half of each violin) vs 2025 (right half). The wider the
+                        shape, the more courses have that average. The thick line is the median; the thin lines mark the
+                        middle half of courses.
+                    </p>
+                    <div class="legend" data-legend="violin"></div>
+                    <div id="chart-violin" class="chart"></div>
+                </figure>
 
-            <!-- Chart 4 (distribution): Box plot + jitter -->
-            <figure class="chart-block">
-                <h3>In 2025, a typical Business course averaged 3.80, a typical Math course 3.18</h3>
-                <p class="chart-note">Every course section in twelve of the largest subjects in 2025, sorted by median. How to read it:</p>
-                <ul class="reading-guide">
-                    <li>each dot is one course section (dots are spread up and down only so they do not overlap);</li>
-                    <li>the box holds the middle half of the sections, and the thick line inside it is the median;</li>
-                    <li>the whiskers reach the lowest and highest sections that are not unusually far from the box; dots beyond them are unusual courses.</li>
-                </ul>
-                <div id="chart-boxplot" class="chart"></div>
-            </figure>
+                <!-- Chart 4 (distribution): Box plot + jitter -->
+                <figure class="chart-block is-wide">
+                    <h3>In 2025, a typical Business course averaged 3.80, a typical Math course 3.18</h3>
+                    <p class="chart-note">Every course section in twelve of the largest subjects in 2025, sorted by median. How to read it:</p>
+                    <ul class="reading-guide">
+                        <li>each dot is one course section (dots are spread up and down only so they do not overlap);</li>
+                        <li>the box holds the middle half of the sections, and the thick line inside it is the median;</li>
+                        <li>the whiskers reach the lowest and highest sections that are not unusually far from the box; dots beyond them are unusual courses.</li>
+                    </ul>
+                    <div id="chart-boxplot" class="chart"></div>
+                </figure>
+            </div>
 
             <div class="caveat">
                 <h3>What these charts do and do not show</h3>
@@ -215,69 +286,93 @@
                     among several, not the only one.
                 </p>
             </div>
+
+            <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#grades"><small>Previous</small>Comparing categories</a><a class="pager-next" href="#map"><small>Next</small>Map</a></nav>
         </section>
 
-<section id="map">
-    <h2>4. Where a Degree Is Common, and Where It Is Rare</h2>
-    <p class="section-subtitle">The share of adults with a bachelor's degree or higher, state by state</p>
-    <p>
-        Sections 2 and 3 looked at one university in Illinois. But a degree does not mean the same
-        thing everywhere: in some states almost half of all adults have one, in others barely a
-        quarter do. Where degrees are rare, having one can still set a graduate apart; where they
-        are common, employers can ask for one for almost any job, and the grade on it has to do
-        more of the talking.
-    </p>
+        <section id="map">
+            <div class="section-head">
+                <div class="section-title">
+                    <h2>4. Where a Degree Is Common, and Where It Is Rare</h2>
+                    <p class="section-subtitle">The share of adults with a bachelor's degree or higher, state by state</p>
+                </div>
+                <div class="section-text">
+                    <p>
+                        Sections 2 and 3 looked at one university in Illinois. But a degree does not mean the same
+                        thing everywhere: in some states almost half of all adults have one, in others barely a
+                        quarter do. Where degrees are rare, having one can still set a graduate apart; where they
+                        are common, employers can ask for one for almost any job, and the grade on it has to do
+                        more of the talking.
+                    </p>
+                </div>
+            </div>
 
-    <figure class="chart-block">
-        <h3>In Massachusetts 48% of adults have a degree; in West Virginia, 24%</h3>
-        <p class="chart-note">
-            Share of people aged 25 and over whose highest qualification is a bachelor's degree or
-            higher, 2024. Darker means more graduates. Illinois, home of the university in
-            sections 2 and 3, is outlined. Hover to read any state.
-        </p>
-        <div class="legend" data-legend="map"></div>
-        <div id="chart-map" class="chart"></div>
-    </figure>
+            <div class="chart-grid">
+                <figure class="chart-block is-wide">
+                    <h3>In Massachusetts 48% of adults have a degree; in West Virginia, 24%</h3>
+                    <p class="chart-note">
+                        Share of people aged 25 and over whose highest qualification is a bachelor's degree or
+                        higher, 2024. The stronger the green, the more graduates. Illinois, home of the university in
+                        sections 2 and 3, is outlined. Hover over or tap any state to read it.
+                    </p>
+                    <div class="legend" data-legend="map"></div>
+                    <div id="chart-map" class="chart"></div>
+                </figure>
+            </div>
 
-    <p>
-        The map uses an <strong>Albers equal-area projection</strong>, the standard projection for
-        maps of the United States: it keeps the true relative area of every state, so a large
-        state does not look more important than a small one just because of how the round Earth
-        was flattened. Alaska and Hawaii are moved in as insets so the rest of the country stays
-        readable. The District of Columbia (66%) is darkest of all, but it is a single city, not
-        a state, so we do not compare it with the others.
-    </p>
+            <div class="section-head">
+                <h3>Why this projection</h3>
+                <div class="section-text">
+                    <p>
+                        The map uses an <strong>Albers equal-area projection</strong>, the standard projection for
+                        maps of the United States: it keeps the true relative area of every state, so a large
+                        state does not look more important than a small one just because of how the round Earth
+                        was flattened. Alaska and Hawaii are moved in as insets so the rest of the country stays
+                        readable. The District of Columbia (66%) has the highest share of all, but it is a single city, not
+                        a state, so we do not compare it with the others.
+                    </p>
+                </div>
+            </div>
 
-    <div class="caveat">
-        <h3>What this map does and does not show</h3>
-        <p>
-            It shows where degree holders live in 2024, not where they studied, and not what a
-            degree is worth in each state: people move after graduating, and a state can have many
-            graduates because its jobs attract them. It also counts every adult aged 25 and over,
-            so it mixes many generations; it cannot show whether AI has changed anything yet.
-            What it does show is the starting point for our question: the value of a degree, and
-            of the grades on it, depends on how many other people have one where you look for work.
-        </p>
-        <p>
-            Data: U.S. Census Bureau, American Community Survey 2024 1-year estimates, table B15003
-            (educational attainment, population 25+), retrieved via Census Reporter.
-            State shapes: U.S. Census Bureau cartographic boundaries, via the us-atlas package.
-        </p>
-    </div>
-</section>
+            <div class="caveat">
+                <h3>What this map does and does not show</h3>
+                <p>
+                    It shows where degree holders live in 2024, not where they studied, and not what a
+                    degree is worth in each state: people move after graduating, and a state can have many
+                    graduates because its jobs attract them. It also counts every adult aged 25 and over,
+                    so it mixes many generations; it cannot show whether AI has changed anything yet.
+                    What it does show is the starting point for our question: the value of a degree, and
+                    of the grades on it, depends on how many other people have one where you look for work.
+                </p>
+                <p>
+                    Data: U.S. Census Bureau, American Community Survey 2024 1-year estimates, table B15003
+                    (educational attainment, population 25+), retrieved via Census Reporter.
+                    State shapes: U.S. Census Bureau cartographic boundaries, via the us-atlas package.
+                </p>
+            </div>
+
+            <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#distributions"><small>Previous</small>Time &amp; distributions</a><a class="pager-next" href="#conclusion"><small>Next</small>Verdict</a></nav>
+        </section>
 
         <!-- ============ SECTION 5: CONCLUSION ============ -->
         <section id="conclusion">
-            <h2>5. The Verdict</h2>
-            <p class="section-subtitle">A degree has not become worthless, but a grade now carries less information on its own</p>
-            <p>
-                So, is university still worth it? Our data cannot answer that with a simple yes or no:
-                we did not measure earnings, employment or what students actually learned. What the
-                evidence does show is narrower, and still important for someone choosing a degree:
-                <strong>the transcript is becoming a weaker signal, while the context around the degree
-                matters more.</strong>
-            </p>
-            <ul>
+            <div class="section-head">
+                <div class="section-title">
+                    <h2>5. The Verdict</h2>
+                    <p class="section-subtitle">A degree has not become worthless, but a grade now carries less information on its own</p>
+                </div>
+                <div class="section-text">
+                    <p>
+                        So, is university still worth it? Our data cannot answer that with a simple yes or no:
+                        we did not measure earnings, employment or what students actually learned. What the
+                        evidence does show is narrower, and still important for someone choosing a degree:
+                        <strong>the transcript is becoming a weaker signal, while the context around the degree
+                        matters more.</strong>
+                    </p>
+                </div>
+            </div>
+
+            <ul class="findings">
                 <li>
                     <strong>An A is now the normal grade.</strong> At UIUC, A-range grades rose from 46%
                     of letter grades in 2006 to 58% in 2019 and about 71% in 2025. When most grades
@@ -295,85 +390,102 @@
                     credential can be common in one labour market and distinctive in another.
                 </li>
             </ul>
-            <p>
-                AI may be part of the recent story, especially where coursework is unsupervised:
-                online courses had the highest A share in 2025. But that pattern is not proof. Online
-                courses also differ in subject mix, assessment design and who chooses them. More
-                importantly, A grades were already rising for more than a decade, and the sharpest jump
-                came during the pandemic in 2020, before ChatGPT. Blaming AI alone would ignore the
-                timeline in our own charts.
-            </p>
-            <p>
-                For a student deciding what to study, the practical takeaway is not &ldquo;skip
-                university.&rdquo; It is: <strong>do not treat the degree certificate or GPA as the whole
-                product.</strong> Ask what skills, projects, internships, references and demonstrable
-                work you will leave with, because those are harder to compress into one inflated-looking
-                grade. A degree can still open doors; increasingly, what you can show beyond the
-                transcript is what tells employers why you should walk through them.
-            </p>
+            <div class="closing">
+                <p>
+                    AI may be part of the recent story, especially where coursework is unsupervised:
+                    online courses had the highest A share in 2025. But that pattern is not proof. Online
+                    courses also differ in subject mix, assessment design and who chooses them. More
+                    importantly, A grades were already rising for more than a decade, and the sharpest jump
+                    came during the pandemic in 2020, before ChatGPT. Blaming AI alone would ignore the
+                    timeline in our own charts.
+                </p>
+                <p>
+                    For a student deciding what to study, the practical takeaway is not &ldquo;skip
+                    university.&rdquo; It is: <strong>do not treat the degree certificate or GPA as the whole
+                    product.</strong> Ask what skills, projects, internships, references and demonstrable
+                    work you will leave with, because those are harder to compress into one inflated-looking
+                    grade. A degree can still open doors; increasingly, what you can show beyond the
+                    transcript is what tells employers why you should walk through them.
+                </p>
+            </div>
+
+            <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#map"><small>Previous</small>Map</a><a class="pager-next" href="#methodology"><small>Next</small>Methodology</a></nav>
         </section>
 
         <!-- ============ SECTION 6: METHODOLOGY ============ -->
         <section id="methodology">
-            <h2>6. Methodology</h2>
-            <p class="section-subtitle">Where the numbers come from, what we changed, and what could mislead you</p>
-            <p>
-                We designed the site so that a reader can trace every chart back to a public source and
-                a documented transformation. The preprocessing code is in the
-                <a href="https://github.com/m-plus-mints/m-plus-mints.github.io">public GitHub repository</a>;
-                the browser only loads the small, pre-aggregated JSON files in <code>data/</code>.
-            </p>
+            <div class="section-head">
+                <div class="section-title">
+                    <h2>6. Methodology</h2>
+                    <p class="section-subtitle">Where the numbers come from, what we changed, and what could mislead you</p>
+                </div>
+                <div class="section-text">
+                    <p>
+                        We designed the site so that a reader can trace every chart back to a public source and
+                        a documented transformation. The preprocessing code is in the
+                        <a href="https://github.com/m-plus-mints/m-plus-mints.github.io">public GitHub repository</a>;
+                        the browser only loads the small, pre-aggregated JSON files in <code>data/</code>.
+                    </p>
+                </div>
+            </div>
 
-            <h3>Data sources</h3>
-            <ul>
-                <li>
-                    <strong>Grades:</strong> the
-                    <a href="https://github.com/wadefagen/datasets/tree/main/gpa">University of Illinois GPA dataset</a>,
-                    compiled by Wade Fagen-Ulmschneider from University of Illinois public releases.
-                    Each row is a course section with counts of letter grades.
-                </li>
-                <li>
-                    <strong>Degree attainment:</strong> U.S. Census Bureau, American Community Survey
-                    2024 1-year estimates,
-                    <a href="https://data.census.gov/table/ACSDT1Y2024.B15003">table B15003</a>,
-                    retrieved through the Census Reporter API.
-                </li>
-                <li>
-                    <strong>Map shapes:</strong> U.S. Census Bureau cartographic boundaries via the
-                    us-atlas package, drawn with an Albers USA equal-area projection.
-                </li>
-            </ul>
-
-            <h3>Cleaning and assumptions</h3>
-            <ul>
-                <li>Grade charts use <strong>Spring and Fall terms from 2006 to 2025</strong>, so years are comparable; smaller Summer and Winter terms are excluded.</li>
-                <li>Only letter grades A+ to F count. Withdrawals (<strong>W</strong>) are excluded because they are not grades.</li>
-                <li>Letter grades are grouped into four bands: <strong>A</strong> (A+, A, A&minus;), <strong>B</strong>, <strong>C</strong>, and <strong>D/F</strong>.</li>
-                <li>Course-format codes are grouped into Lecture, Discussion, Lab and Online using the mapping documented in <code>scripts/prepare_data.py</code>.</li>
-                <li>Subject charts use twelve large subjects present in both comparison years, rather than every subject code.</li>
-                <li>The source dataset already excludes very small sections for privacy: sections with 20 or fewer students are withheld, so the smallest included section has 21 students.</li>
-                <li><strong>No imputation:</strong> we do not invent or fill in missing grades, sections or states. Published counts and estimates are aggregated as reported.</li>
-            </ul>
-
-            <h3>Processing and visual encodings</h3>
-            <ul>
-                <li>Python scripts using pandas and NumPy convert the raw grade CSV into small JSON files; D3.js then draws the charts in the browser.</li>
-                <li>A-share means A-range grades divided by all letter grades in the selected group, multiplied by 100.</li>
-                <li>Each course section also gets one average grade on the 0&ndash;4.0 scale, weighted by its letter-grade counts. A+ and A both count as 4.0.</li>
-                <li>Fan charts show the median section average with the middle 50% and middle 80% of sections. Ridgelines and violins use Gaussian kernel density estimates with bandwidth 0.07 GPA points, reflected at the 4.0 ceiling.</li>
-                <li>Box plots use the median, quartiles and Tukey whiskers; each dot is one course section.</li>
-                <li>For the map, bachelor&rsquo;s-or-higher means ACS categories B15003_022E through B15003_025E divided by B15003_001E, the population aged 25 and over.</li>
-            </ul>
-
-            <h3>Limitations and uncertainty</h3>
-            <ul>
-                <li><strong>One university is not all higher education.</strong> UIUC patterns may not generalise to other institutions, countries or grading cultures.</li>
-                <li><strong>Correlation is not causation.</strong> The long pre-ChatGPT rise and the 2020 pandemic jump mean AI cannot explain the whole trend.</li>
-                <li>Course mix changes over time. More online, graduate or differently assessed courses can move averages even if standards within each course stay fixed.</li>
-                <li>Section averages hide individual students. A course averaging 3.6 can still contain C grades.</li>
-                <li>The ACS values are survey estimates. Their published margins of error are not carried into the map, so very small state-to-state differences should not be over-interpreted.</li>
-                <li>The map shows where degree holders live in 2024, not where they studied or what their degree earns.</li>
-            </ul>
+            <div class="method-grid">
+                <div class="card">
+                    <h3>Data sources</h3>
+                    <ul>
+                        <li>
+                            <strong>Grades:</strong> the
+                            <a href="https://github.com/wadefagen/datasets/tree/main/gpa">University of Illinois GPA dataset</a>,
+                            compiled by Wade Fagen-Ulmschneider from University of Illinois public releases.
+                            Each row is a course section with counts of letter grades.
+                        </li>
+                        <li>
+                            <strong>Degree attainment:</strong> U.S. Census Bureau, American Community Survey
+                            2024 1-year estimates,
+                            <a href="https://data.census.gov/table/ACSDT1Y2024.B15003">table B15003</a>,
+                            retrieved through the Census Reporter API.
+                        </li>
+                        <li>
+                            <strong>Map shapes:</strong> U.S. Census Bureau cartographic boundaries via the
+                            us-atlas package, drawn with an Albers USA equal-area projection.
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Cleaning and assumptions</h3>
+                    <ul>
+                        <li>Grade charts use <strong>Spring and Fall terms from 2006 to 2025</strong>, so years are comparable; smaller Summer and Winter terms are excluded.</li>
+                        <li>Only letter grades A+ to F count. Withdrawals (<strong>W</strong>) are excluded because they are not grades.</li>
+                        <li>Letter grades are grouped into four bands: <strong>A</strong> (A+, A, A&minus;), <strong>B</strong>, <strong>C</strong>, and <strong>D/F</strong>.</li>
+                        <li>Course-format codes are grouped into Lecture, Discussion, Lab and Online using the mapping documented in <code>scripts/prepare_data.py</code>.</li>
+                        <li>Subject charts use twelve large subjects present in both comparison years, rather than every subject code.</li>
+                        <li>The source dataset already excludes very small sections for privacy: sections with 20 or fewer students are withheld, so the smallest included section has 21 students.</li>
+                        <li><strong>No imputation:</strong> we do not invent or fill in missing grades, sections or states. Published counts and estimates are aggregated as reported.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Processing and visual encodings</h3>
+                    <ul>
+                        <li>Python scripts using pandas and NumPy convert the raw grade CSV into small JSON files; D3.js then draws the charts in the browser.</li>
+                        <li>A-share means A-range grades divided by all letter grades in the selected group, multiplied by 100.</li>
+                        <li>Each course section also gets one average grade on the 0&ndash;4.0 scale, weighted by its letter-grade counts. A+ and A both count as 4.0.</li>
+                        <li>Fan charts show the median section average with the middle 50% and middle 80% of sections. Ridgelines and violins use Gaussian kernel density estimates with bandwidth 0.07 GPA points, reflected at the 4.0 ceiling.</li>
+                        <li>Box plots use the median, quartiles and Tukey whiskers; each dot is one course section.</li>
+                        <li>For the map, bachelor&rsquo;s-or-higher means ACS categories B15003_022E through B15003_025E divided by B15003_001E, the population aged 25 and over.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Limitations and uncertainty</h3>
+                    <ul>
+                        <li><strong>One university is not all higher education.</strong> UIUC patterns may not generalise to other institutions, countries or grading cultures.</li>
+                        <li><strong>Correlation is not causation.</strong> The long pre-ChatGPT rise and the 2020 pandemic jump mean AI cannot explain the whole trend.</li>
+                        <li>Course mix changes over time. More online, graduate or differently assessed courses can move averages even if standards within each course stay fixed.</li>
+                        <li>Section averages hide individual students. A course averaging 3.6 can still contain C grades.</li>
+                        <li>The ACS values are survey estimates. Their published margins of error are not carried into the map, so very small state-to-state differences should not be over-interpreted.</li>
+                        <li>The map shows where degree holders live in 2024, not where they studied or what their degree earns.</li>
+                    </ul>
+                </div>
+            </div>
 
             <div class="caveat">
                 <h3>How to read our claims</h3>
@@ -385,8 +497,9 @@
                     reasoning.
                 </p>
             </div>
-        </section>
 
+            <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#conclusion"><small>Previous</small>Verdict</a></nav>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -407,7 +520,9 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/charts.js"></script>
+    <script src="js/hero.js"></script>
     <script src="js/distributions.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
     <script src="js/map.js"></script>
