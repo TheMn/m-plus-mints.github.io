@@ -1,4 +1,4 @@
-/* M+Mints: purple and green theme.
+/* M+Mints: purple and yellow-orange theme.
  * Order: tokens, base, header + tabs, hero, sections, chart cards, chart marks, tooltip, footer, small screens.
  * Every colour is a token. The dark theme only redefines tokens; it never touches a rule.
  */
@@ -12,11 +12,11 @@
     --field-text: #ffffff;
     --field-muted: #d3c5ec;
     --field-rule: #58418a;
-    --mint: #6fdba8;
+    --accent: #fdc431;
 
     --page: #ebe4f6;
     --surface: #ffffff;
-    --surface-alt: #dcefe4;
+    --surface-alt: #fdeec9;
     --text: #221a31;
     --text-muted: #5b506e;
     --heading: #35186b;
@@ -30,8 +30,8 @@
     --grade-c: #9a75d6;
     --grade-df: #c0a6ea;
 
-    /* Before / after: green and purple (validated for colour-blind separation) */
-    --year-2019: #1f9d62;
+    /* Before / after: yellow-orange and purple, opposites on the colour wheel (validated for colour-blind separation) */
+    --year-2019: #c98700;
     --year-2025: #6b35b8;
 
     /* A-grade share: sequential purple, 6 bins */
@@ -43,12 +43,12 @@
     --heat-5: #3f1a7d;
 
     /* Degree share on the map: a different measure, so a different hue */
-    --map-0: #dcf1e4;
-    --map-1: #b0dcc2;
-    --map-2: #7cc29b;
-    --map-3: #46a273;
-    --map-4: #1f7a4e;
-    --map-5: #0b4a2d;
+    --map-0: #ffe6a6;
+    --map-1: #fbcb5c;
+    --map-2: #e9aa1c;
+    --map-3: #c98700;
+    --map-4: #955c00;
+    --map-5: #633a00;
     --map-outline: #35186b;
 
     --fan-outer: #dccff3;
@@ -65,7 +65,7 @@
 
     --page: #130d20;
     --surface: #1d1630;
-    --surface-alt: #17332a;
+    --surface-alt: #37290f;
     --text: #efeaf8;
     --text-muted: #b9aecd;
     --heading: #e2d5fa;
@@ -79,7 +79,7 @@
     --grade-c: #8a62cf;
     --grade-df: #6142a0;
 
-    --year-2019: #2fae74;
+    --year-2019: #cf9018;
     --year-2025: #a77bf0;
 
     --heat-0: #2f2350;
@@ -89,12 +89,12 @@
     --heat-4: #b697ee;
     --heat-5: #e6dafc;
 
-    --map-0: #1b3a30;
-    --map-1: #235a45;
-    --map-2: #2f7d5c;
-    --map-3: #45a278;
-    --map-4: #7cc9a0;
-    --map-5: #c8f0d9;
+    --map-0: #46340f;
+    --map-1: #6b4d10;
+    --map-2: #94690a;
+    --map-3: #c98f12;
+    --map-4: #f5bd3a;
+    --map-5: #ffe9b0;
     --map-outline: #e2d5fa;
 
     --fan-outer: #3b2b61;
@@ -126,7 +126,7 @@ code { font-size: 0.9em; overflow-wrap: anywhere; }
 
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px; }
-.site-header :focus-visible, .hero :focus-visible, .site-footer :focus-visible { outline-color: var(--mint); }
+.site-header :focus-visible, .hero :focus-visible, .site-footer :focus-visible { outline-color: var(--accent); }
 
 .skip-link { position: absolute; left: -999px; z-index: 30; padding: 12px 16px; background: var(--surface); }
 .skip-link:focus { left: 8px; top: 8px; }
@@ -145,7 +145,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     border-bottom: 1px solid var(--field-rule);
 }
 .brand { font: 700 1.25rem/1 var(--slab); color: inherit; text-decoration: none; padding: 14px 0; flex: none; }
-.brand span { color: var(--mint); }
+.brand span { color: var(--accent); }
 
 .tabs { display: flex; flex: 1; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
@@ -160,7 +160,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     border-block: 4px solid transparent;
 }
 .tabs a:hover { color: var(--field-text); }
-.tabs a[aria-current] { color: var(--field-text); font-weight: 500; border-bottom-color: var(--mint); }
+.tabs a[aria-current] { color: var(--field-text); font-weight: 500; border-bottom-color: var(--accent); }
 .tabs a:focus-visible { outline-offset: -4px; }
 
 .theme-toggle {
@@ -172,7 +172,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     border-radius: 22px;
     font-size: 0.95rem;
 }
-.theme-toggle:hover { border-color: var(--mint); }
+.theme-toggle:hover { border-color: var(--accent); }
 
 /* With JavaScript one section shows at a time; without it they all do. */
 .has-tabs main > section:not(.is-active) { display: none; }
@@ -191,7 +191,7 @@ main > section:focus { outline: none; }
     color: var(--field-text);
 }
 .hero h1 { color: inherit; }
-.kicker { margin-bottom: 16px; color: var(--mint); font-weight: 500; }
+.kicker { margin-bottom: 16px; color: var(--accent); font-weight: 500; }
 .subtitle { font-size: 1.3rem; line-height: 1.45; margin: 20px 0; max-width: 40ch; color: var(--field-muted); }
 .key-message { max-width: 54ch; font-size: 1.125rem; padding-top: 20px; border-top: 1px solid var(--field-rule); }
 .byline { margin: 0; color: var(--field-muted); font-size: 1rem; }
@@ -199,10 +199,10 @@ main > section:focus { outline: none; }
 .hero-figure { margin: 0; width: 100%; max-width: clamp(320px, 56vh, 540px); justify-self: end; }
 .hero-figure svg { display: block; width: 100%; height: auto; }
 .hero-cell { fill: var(--field-rule); transition: fill 250ms; }
-.hero-cell.is-a { fill: var(--mint); }
+.hero-cell.is-a { fill: var(--accent); }
 .hero-figure figcaption { display: grid; gap: 10px; margin-top: 18px; }
 .hero-count { font-size: 1.2rem; }
-.hero-count output { font: 700 2.5rem/1 var(--slab); color: var(--mint); font-variant-numeric: tabular-nums; }
+.hero-count output { font: 700 2.5rem/1 var(--slab); color: var(--accent); font-variant-numeric: tabular-nums; }
 .hero-controls { display: flex; align-items: center; gap: 16px; }
 .hero-controls button {
     flex: none;
@@ -210,11 +210,11 @@ main > section:focus { outline: none; }
     min-height: 44px;
     border: 0;
     border-radius: 22px;
-    background: var(--mint);
+    background: var(--accent);
     color: var(--field);
     font-weight: 500;
 }
-.hero-controls input { flex: 1; height: 44px; margin: 0; accent-color: var(--mint); }
+.hero-controls input { flex: 1; height: 44px; margin: 0; accent-color: var(--accent); }
 .hero-note { min-height: 1.6em; }
 .hero-source { color: var(--field-muted); font-size: 0.9rem; }
 
@@ -402,6 +402,7 @@ path.fan-median { fill: none; stroke: var(--grade-a); stroke-width: 2.5px; strok
 .map-nodata { fill: var(--context); }
 .map-borders { fill: none; stroke: var(--surface); stroke-width: 0.8px; pointer-events: none; }
 .map-outline { fill: none; stroke: var(--map-outline); stroke-width: 2.5px; stroke-linejoin: round; pointer-events: none; }
+.map-coast { fill: none; stroke: var(--axis-strong); stroke-width: 0.8px; pointer-events: none; }
 .map-leader { stroke: var(--map-outline); stroke-width: 1px; }
 
 /* Hover and filter feedback */
@@ -453,7 +454,7 @@ path.fan-median { fill: none; stroke: var(--grade-a); stroke-width: 2.5px; strok
 }
 .site-footer p { margin: 0 0 8px; }
 .site-footer strong { color: var(--field-text); }
-.site-footer a { color: var(--mint); }
+.site-footer a { color: var(--accent); }
 .project-logo { width: 116px; height: auto; flex: none; padding: 12px; border-radius: 14px; background: #ffffff; }
 
 /* ===== Small screens ===== */
