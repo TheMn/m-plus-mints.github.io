@@ -50,14 +50,19 @@ function drawFan(data) {
         .call(d3.axisBottom(x).tickValues(d3.range(2006, 2026)).tickSize(0).tickPadding(8)
             .tickFormat(d => `’${String(d).slice(2)}`));
 
+    axisTitle(svg, "Course average (grade points, 0–4.0)", 0, 14);
+
     const band = (lo, hi) => d3.area().x(d => x(d.year)).y0(d => y(d[lo])).y1(d => y(d[hi])).curve(d3.curveMonotoneX);
-    svg.append("path").attr("class", "fan-outer").attr("d", band("p10", "p90")(data));
-    svg.append("path").attr("class", "fan-inner").attr("d", band("p25", "p75")(data));
+    svg.append("path").attr("class", "fan-outer").attr("d", band("p10", "p90")(data))
+        .call(animate, "wipe");
+    svg.append("path").attr("class", "fan-inner").attr("d", band("p25", "p75")(data))
+        .call(animate, "wipe", () => 150);
 
     eventMarkers(svg, x, m.top, height - m.bottom);
 
     svg.append("path").attr("class", "fan-median")
-        .attr("d", d3.line().x(d => x(d.year)).y(d => y(d.p50)).curve(d3.curveMonotoneX)(data));
+        .attr("d", d3.line().x(d => x(d.year)).y(d => y(d.p50)).curve(d3.curveMonotoneX)(data))
+        .attr("pathLength", 1).call(animate, "line", () => 300);
 
     // Selective direct labels: first and last median only.
     const first = data[0], last = data[data.length - 1];
@@ -90,6 +95,9 @@ function drawFan(data) {
                 `<div class="tt-row">Courses<span class="tt-value">${d3.format(",")(d.n)}</span></div>`);
         })
         .on("mouseleave", () => { cross.attr("display", "none"); hideTip(); });
+
+    addTable("#chart-fan", ["Year", "Lowest 10% below", "Middle 50%", "Median", "Highest 10% above", "Courses"],
+        data.map(d => [d.year, gpa(d.p10), range(d.p25, d.p75), gpa(d.p50), gpa(d.p90), d3.format(",")(d.n)]));
 }
 
 /* ---------- Chart 2 (extra): Ridgeline (distribution of course GPA, one ridge per year) ---------- */
@@ -100,7 +108,7 @@ function drawRidgeline(data) {
     const grid = data.grid.slice(start);
     const years = data.years.map(d => ({ ...d, density: d.density.slice(start) }));
 
-    const m = { top: 48, right: 24, bottom: 28, left: 56 };
+    const m = { top: 48, right: 40, bottom: 48, left: 56 };
     const row = 24, width = 760, height = m.top + row * years.length + m.bottom;
     const svg = makeSvg("#chart-ridgeline", width, height,
         "Ridgeline plot: smoothed distribution of course GPA for each year from 2006 to 2025");
@@ -113,6 +121,8 @@ function drawRidgeline(data) {
         .call(d3.axisBottom(x).tickValues([2, 2.5, 3, 3.5, 4]).tickSize(-(height - m.top - m.bottom)).tickFormat(gpaTick))
         .call(g => g.selectAll("text").attr("y", 10));
 
+    axisTitle(svg, "Course average (grade points, 0–4.0); height: share of courses", m.left, height - 6);
+
     const ridgeClass = yr => (yr === 2019 ? "fill-2019" : yr === 2025 ? "fill-2025" : "ridge-other");
     const area = d3.area().x((d, i) => x(grid[i])).y0(0).y1(d => -h(d)).curve(d3.curveBasis);
 
@@ -121,10 +131,12 @@ function drawRidgeline(data) {
         .attr("class", "mark")
         .attr("transform", (d, i) => `translate(0,${base(i)})`);
 
-    ridges.append("path").attr("class", d => `ridge ${ridgeClass(d.year)}`).attr("d", d => area(d.density));
+    ridges.append("path").attr("class", d => `ridge ${ridgeClass(d.year)}`).attr("d", d => area(d.density))
+        .call(animate, "up", (d, i) => i * 60);
     ridges.append("line").attr("class", "ridge-median")
         .attr("x1", d => x(d.median)).attr("x2", d => x(d.median))
-        .attr("y1", 0).attr("y2", d => -h(densityAt(grid, d.density, d.median)));
+        .attr("y1", 0).attr("y2", d => -h(densityAt(grid, d.density, d.median)))
+        .call(animate, "fade", (d, i) => 500 + i * 60);
     ridges.append("text")
         .attr("class", d => (d.year === 2019 || d.year === 2025 ? "value-label" : null))
         .attr("x", m.left - 8).attr("dy", "-0.2em").attr("text-anchor", "end").text(d => d.year);
@@ -141,13 +153,16 @@ function drawRidgeline(data) {
         })
         .on("mousemove", moveTip)
         .on("mouseleave", () => hoverOff(svg));
+
+    addTable("#chart-ridgeline", ["Year", "Median", "Middle 50%", "Courses"],
+        years.map(d => [d.year, gpa(d.median), range(d.q1, d.q3), d3.format(",")(d.n)]));
 }
 
 /* ---------- Chart 3: Split violin (course level, 2019 vs 2025) ---------- */
 
 function drawViolin({ grid, levels }) {
-    const m = { top: 36, right: 8, bottom: 30, left: 64 };
-    const width = 760, height = 420;
+    const m = { top: 60, right: 8, bottom: 30, left: 64 };
+    const width = 760, height = 444;
     const svg = makeSvg("#chart-violin", width, height,
         "Split violin plot: distribution of course GPA by course level, 2019 on the left and 2025 on the right of each violin");
 
@@ -162,6 +177,8 @@ function drawViolin({ grid, levels }) {
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${height - m.bottom})`)
         .call(d3.axisBottom(x0).tickSize(0).tickPadding(10));
 
+    axisTitle(svg, "Course average (grade points, 0–4.0)", 0, 14);
+
     const halves = levels.flatMap(l => YEARS.map(yr => ({
         level: l.level, year: yr, side: yr === "2019" ? -1 : 1,
         cx: x0(l.level) + x0.bandwidth() / 2, ...l[yr], other: l,
@@ -174,12 +191,14 @@ function drawViolin({ grid, levels }) {
         .attr("d", d => d3.area().curve(d3.curveBasis)
             .y((v, i) => y(grid[i]))
             .x0(d.cx + d.side)
-            .x1(v => d.cx + d.side * (1 + w(v)))(d.density));
+            .x1(v => d.cx + d.side * (1 + w(v)))(d.density))
+        .each(function (d) { d3.select(this).call(animate, d.side < 0 ? "left" : "right", () => (d.side < 0 ? 0 : 350)); });
 
     // Quartile lines (thin) and median line (thick), drawn across each half.
     const statLine = (sel, key, cls) => sel.append("line").attr("class", cls)
         .attr("x1", d => d.cx + d.side).attr("x2", d => d.cx + d.side * (1 + w(densityAt(grid, d.density, d[key]))))
-        .attr("y1", d => y(d[key])).attr("y2", d => y(d[key]));
+        .attr("y1", d => y(d[key])).attr("y2", d => y(d[key]))
+        .call(animate, "fade", () => 900);
     statLine(g, "q1", "violin-quartile");
     statLine(g, "q3", "violin-quartile");
     statLine(g, "median", "violin-median");
@@ -202,13 +221,16 @@ function drawViolin({ grid, levels }) {
         })
         .on("mousemove", moveTip)
         .on("mouseleave", () => hoverOff(svg));
+
+    addTable("#chart-violin", ["Course level and year", "Median", "Middle 50%", "Courses"],
+        halves.map(d => [`${d.level}, ${d.year}`, gpa(d.median), range(d.q1, d.q3), d3.format(",")(d.n)]));
 }
 
 /* ---------- Chart 4: Box plot + jittered points (subject, latest year) ---------- */
 
 function drawBoxJitter(data) {
     data = data.slice().sort((a, b) => b.median - a.median);
-    const m = { top: 8, right: 24, bottom: 28, left: 196 };
+    const m = { top: 8, right: 40, bottom: 48, left: 210 };
     const row = 38, width = 760, height = m.top + m.bottom + row * data.length;
     const svg = makeSvg("#chart-boxplot", width, height,
         "Box plot with jittered points: GPA of every course section in twelve large subjects in 2025");
@@ -225,10 +247,13 @@ function drawBoxJitter(data) {
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.left},0)`)
         .call(d3.axisLeft(y).tickSize(0).tickPadding(10));
 
+    axisTitle(svg, "Course average (grade points, 0–4.0)", m.left, height - 6);
+
     const rows = svg.append("g").selectAll("g").data(data).join("g").attr("class", "mark")
         .attr("transform", d => `translate(0,${y(d.subject) + y.bandwidth() / 2})`);
 
-    rows.selectAll("circle").data(d => d.points).join("circle").attr("class", "jitter-dot")
+    rows.append("g").call(animate, "wipe", (d, i) => i * 60)
+        .selectAll("circle").data(d => d.points).join("circle").attr("class", "jitter-dot")
         .attr("r", 2.5).attr("cx", v => x(v)).attr("cy", () => jitter());
 
     rows.append("line").attr("class", "whisker").attr("x1", d => x(d.low)).attr("x2", d => x(d.q1));
@@ -237,8 +262,10 @@ function drawBoxJitter(data) {
         .attr("x1", d => x(d[k])).attr("x2", d => x(d[k])).attr("y1", -half / 2).attr("y2", half / 2));
     rows.append("rect").attr("class", "box")
         .attr("x", d => x(d.q1)).attr("width", d => x(d.q3) - x(d.q1)).attr("y", -half).attr("height", half * 2).attr("rx", 2);
+    rows.selectAll(".whisker, .box").call(animate, "fade", () => 700);
     rows.append("line").attr("class", "box-median")
-        .attr("x1", d => x(d.median)).attr("x2", d => x(d.median)).attr("y1", -half).attr("y2", half);
+        .attr("x1", d => x(d.median)).attr("x2", d => x(d.median)).attr("y1", -half).attr("y2", half)
+        .call(animate, "fade", () => 900);
 
     rows.append("rect").attr("class", "hit")
         .attr("x", m.left).attr("width", width - m.left).attr("y", -y.bandwidth() / 2).attr("height", y.bandwidth());
@@ -254,11 +281,14 @@ function drawBoxJitter(data) {
         })
         .on("mousemove", moveTip)
         .on("mouseleave", () => hoverOff(svg));
+
+    addTable("#chart-boxplot", ["Subject", "Median", "Middle 50%", "Whiskers", "Lowest course", "Courses"],
+        data.map(d => [d.subject, gpa(d.median), range(d.q1, d.q3), range(d.low, d.high), gpa(d.points[0]), d.n]));
 }
 
 /* ---------- Load data and draw ---------- */
 
-Promise.all([
+whenTabOpens("distributions", () => Promise.all([
     d3.json("data/gpa_by_year.json"),
     d3.json("data/gpa_ridgeline.json"),
     d3.json("data/gpa_violin.json"),
@@ -272,4 +302,4 @@ Promise.all([
     console.error(err);
     d3.selectAll("#distributions .chart").append("p").attr("class", "chart-note")
         .text("The chart data could not be loaded. If you opened this file directly, serve the folder over HTTP instead.");
-});
+}));

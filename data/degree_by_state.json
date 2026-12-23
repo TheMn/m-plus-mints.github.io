@@ -7,257 +7,308 @@
     {
       "state": "District of Columbia",
       "fips": "11",
-      "bachelor_or_higher_pct": 65.5
+      "bachelor_or_higher_pct": 65.5,
+      "moe_90_pct_points": 2.04
     },
     {
       "state": "Massachusetts",
       "fips": "25",
-      "bachelor_or_higher_pct": 48.3
+      "bachelor_or_higher_pct": 48.3,
+      "moe_90_pct_points": 0.47
     },
     {
       "state": "Colorado",
       "fips": "08",
-      "bachelor_or_higher_pct": 47.8
+      "bachelor_or_higher_pct": 47.8,
+      "moe_90_pct_points": 0.56
     },
     {
       "state": "Vermont",
       "fips": "50",
-      "bachelor_or_higher_pct": 45.1
+      "bachelor_or_higher_pct": 45.1,
+      "moe_90_pct_points": 1.4
     },
     {
       "state": "Maryland",
       "fips": "24",
-      "bachelor_or_higher_pct": 44.7
+      "bachelor_or_higher_pct": 44.7,
+      "moe_90_pct_points": 0.55
     },
     {
       "state": "New Jersey",
       "fips": "34",
-      "bachelor_or_higher_pct": 44.5
+      "bachelor_or_higher_pct": 44.5,
+      "moe_90_pct_points": 0.43
     },
     {
       "state": "Virginia",
       "fips": "51",
-      "bachelor_or_higher_pct": 43.3
+      "bachelor_or_higher_pct": 43.3,
+      "moe_90_pct_points": 0.48
     },
     {
       "state": "Connecticut",
       "fips": "09",
-      "bachelor_or_higher_pct": 42.6
+      "bachelor_or_higher_pct": 42.6,
+      "moe_90_pct_points": 0.67
     },
     {
       "state": "New Hampshire",
       "fips": "33",
-      "bachelor_or_higher_pct": 41.5
+      "bachelor_or_higher_pct": 41.5,
+      "moe_90_pct_points": 0.95
     },
     {
       "state": "New York",
       "fips": "36",
-      "bachelor_or_higher_pct": 41.2
+      "bachelor_or_higher_pct": 41.2,
+      "moe_90_pct_points": 0.29
     },
     {
       "state": "Washington",
       "fips": "53",
-      "bachelor_or_higher_pct": 41.0
+      "bachelor_or_higher_pct": 41.0,
+      "moe_90_pct_points": 0.47
     },
     {
       "state": "Minnesota",
       "fips": "27",
-      "bachelor_or_higher_pct": 40.0
+      "bachelor_or_higher_pct": 40.0,
+      "moe_90_pct_points": 0.48
     },
     {
       "state": "Illinois",
       "fips": "17",
-      "bachelor_or_higher_pct": 39.2
+      "bachelor_or_higher_pct": 39.2,
+      "moe_90_pct_points": 0.35
     },
     {
       "state": "Utah",
       "fips": "49",
-      "bachelor_or_higher_pct": 39.1
+      "bachelor_or_higher_pct": 39.1,
+      "moe_90_pct_points": 0.73
     },
     {
       "state": "Rhode Island",
       "fips": "44",
-      "bachelor_or_higher_pct": 39.0
+      "bachelor_or_higher_pct": 39.0,
+      "moe_90_pct_points": 1.32
     },
     {
       "state": "California",
       "fips": "06",
-      "bachelor_or_higher_pct": 38.1
+      "bachelor_or_higher_pct": 38.1,
+      "moe_90_pct_points": 0.21
     },
     {
       "state": "Hawaii",
       "fips": "15",
-      "bachelor_or_higher_pct": 37.8
+      "bachelor_or_higher_pct": 37.8,
+      "moe_90_pct_points": 0.98
     },
     {
       "state": "Oregon",
       "fips": "41",
-      "bachelor_or_higher_pct": 37.8
+      "bachelor_or_higher_pct": 37.8,
+      "moe_90_pct_points": 0.58
     },
     {
       "state": "Maine",
       "fips": "23",
-      "bachelor_or_higher_pct": 37.1
+      "bachelor_or_higher_pct": 37.1,
+      "moe_90_pct_points": 0.99
     },
     {
       "state": "North Carolina",
       "fips": "37",
-      "bachelor_or_higher_pct": 37.1
+      "bachelor_or_higher_pct": 37.1,
+      "moe_90_pct_points": 0.41
     },
     {
       "state": "Pennsylvania",
       "fips": "42",
-      "bachelor_or_higher_pct": 36.4
+      "bachelor_or_higher_pct": 36.4,
+      "moe_90_pct_points": 0.32
     },
     {
       "state": "Georgia",
       "fips": "13",
-      "bachelor_or_higher_pct": 36.3
+      "bachelor_or_higher_pct": 36.3,
+      "moe_90_pct_points": 0.4
     },
     {
       "state": "Montana",
       "fips": "30",
-      "bachelor_or_higher_pct": 36.3
+      "bachelor_or_higher_pct": 36.3,
+      "moe_90_pct_points": 1.08
     },
     {
       "state": "Delaware",
       "fips": "10",
-      "bachelor_or_higher_pct": 36.0
+      "bachelor_or_higher_pct": 36.0,
+      "moe_90_pct_points": 1.21
     },
     {
       "state": "Kansas",
       "fips": "20",
-      "bachelor_or_higher_pct": 36.0
+      "bachelor_or_higher_pct": 36.0,
+      "moe_90_pct_points": 0.63
     },
     {
       "state": "Florida",
       "fips": "12",
-      "bachelor_or_higher_pct": 35.8
+      "bachelor_or_higher_pct": 35.8,
+      "moe_90_pct_points": 0.26
     },
     {
       "state": "Nebraska",
       "fips": "31",
-      "bachelor_or_higher_pct": 35.4
+      "bachelor_or_higher_pct": 35.4,
+      "moe_90_pct_points": 0.77
     },
     {
       "state": "Texas",
       "fips": "48",
-      "bachelor_or_higher_pct": 35.2
+      "bachelor_or_higher_pct": 35.2,
+      "moe_90_pct_points": 0.24
     },
     {
       "state": "Arizona",
       "fips": "04",
-      "bachelor_or_higher_pct": 34.7
+      "bachelor_or_higher_pct": 34.7,
+      "moe_90_pct_points": 0.47
     },
     {
       "state": "Wisconsin",
       "fips": "55",
-      "bachelor_or_higher_pct": 34.6
+      "bachelor_or_higher_pct": 34.6,
+      "moe_90_pct_points": 0.42
     },
     {
       "state": "South Dakota",
       "fips": "46",
-      "bachelor_or_higher_pct": 34.2
+      "bachelor_or_higher_pct": 34.2,
+      "moe_90_pct_points": 1.04
     },
     {
       "state": "North Dakota",
       "fips": "38",
-      "bachelor_or_higher_pct": 34.0
+      "bachelor_or_higher_pct": 34.0,
+      "moe_90_pct_points": 1.3
     },
     {
       "state": "Missouri",
       "fips": "29",
-      "bachelor_or_higher_pct": 33.5
+      "bachelor_or_higher_pct": 33.5,
+      "moe_90_pct_points": 0.47
     },
     {
       "state": "Michigan",
       "fips": "26",
-      "bachelor_or_higher_pct": 33.3
+      "bachelor_or_higher_pct": 33.3,
+      "moe_90_pct_points": 0.37
     },
     {
       "state": "South Carolina",
       "fips": "45",
-      "bachelor_or_higher_pct": 33.3
+      "bachelor_or_higher_pct": 33.3,
+      "moe_90_pct_points": 0.49
     },
     {
       "state": "Idaho",
       "fips": "16",
-      "bachelor_or_higher_pct": 33.0
+      "bachelor_or_higher_pct": 33.0,
+      "moe_90_pct_points": 0.74
     },
     {
       "state": "Alaska",
       "fips": "02",
-      "bachelor_or_higher_pct": 32.8
+      "bachelor_or_higher_pct": 32.8,
+      "moe_90_pct_points": 1.26
     },
     {
       "state": "Ohio",
       "fips": "39",
-      "bachelor_or_higher_pct": 32.4
+      "bachelor_or_higher_pct": 32.4,
+      "moe_90_pct_points": 0.32
     },
     {
       "state": "Tennessee",
       "fips": "47",
-      "bachelor_or_higher_pct": 32.4
+      "bachelor_or_higher_pct": 32.4,
+      "moe_90_pct_points": 0.46
     },
     {
       "state": "Wyoming",
       "fips": "56",
-      "bachelor_or_higher_pct": 32.3
+      "bachelor_or_higher_pct": 32.3,
+      "moe_90_pct_points": 1.73
     },
     {
       "state": "Iowa",
       "fips": "19",
-      "bachelor_or_higher_pct": 32.1
+      "bachelor_or_higher_pct": 32.1,
+      "moe_90_pct_points": 0.62
     },
     {
       "state": "New Mexico",
       "fips": "35",
-      "bachelor_or_higher_pct": 31.8
+      "bachelor_or_higher_pct": 31.8,
+      "moe_90_pct_points": 0.76
     },
     {
       "state": "Indiana",
       "fips": "18",
-      "bachelor_or_higher_pct": 30.7
+      "bachelor_or_higher_pct": 30.7,
+      "moe_90_pct_points": 0.5
     },
     {
       "state": "Alabama",
       "fips": "01",
-      "bachelor_or_higher_pct": 29.9
+      "bachelor_or_higher_pct": 29.9,
+      "moe_90_pct_points": 0.51
     },
     {
       "state": "Oklahoma",
       "fips": "40",
-      "bachelor_or_higher_pct": 29.3
+      "bachelor_or_higher_pct": 29.3,
+      "moe_90_pct_points": 0.46
     },
     {
       "state": "Nevada",
       "fips": "32",
-      "bachelor_or_higher_pct": 28.5
+      "bachelor_or_higher_pct": 28.5,
+      "moe_90_pct_points": 0.63
     },
     {
       "state": "Kentucky",
       "fips": "21",
-      "bachelor_or_higher_pct": 27.9
+      "bachelor_or_higher_pct": 27.9,
+      "moe_90_pct_points": 0.47
     },
     {
       "state": "Louisiana",
       "fips": "22",
-      "bachelor_or_higher_pct": 27.8
+      "bachelor_or_higher_pct": 27.8,
+      "moe_90_pct_points": 0.56
     },
     {
       "state": "Arkansas",
       "fips": "05",
-      "bachelor_or_higher_pct": 27.1
+      "bachelor_or_higher_pct": 27.1,
+      "moe_90_pct_points": 0.62
     },
     {
       "state": "Mississippi",
       "fips": "28",
-      "bachelor_or_higher_pct": 27.0
+      "bachelor_or_higher_pct": 27.0,
+      "moe_90_pct_points": 0.66
     },
     {
       "state": "West Virginia",
       "fips": "54",
-      "bachelor_or_higher_pct": 24.4
+      "bachelor_or_higher_pct": 24.4,
+      "moe_90_pct_points": 0.76
     }
   ]
 }

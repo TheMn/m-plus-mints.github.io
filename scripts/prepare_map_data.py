@@ -9,9 +9,15 @@ Census table: https://data.census.gov/table/ACSDT1Y2024.B15003
 
 Bachelor's degree or higher = B15003_022E (bachelor's) + _023E (master's)
 + _024E (professional) + _025E (doctorate), divided by _001E (total 25+).
+
+Margins of error are the published ones (90% confidence), combined with the
+Census Bureau's formulas for derived estimates: the margin of a sum is the
+root of the summed squares; for a proportion p = A / B it is
+sqrt(moe_A^2 - p^2 * moe_B^2) / B, with a plus sign if the root is negative.
 No numbers are invented: every value is computed from that download.
 """
 import json
+import math
 import subprocess
 from pathlib import Path
 
@@ -33,10 +39,16 @@ def main():
         est = tables["B15003"]["estimate"]
         total = est["B15003001"]
         degree = sum(est[f"B150030{n}"] for n in (22, 23, 24, 25))
+        err = tables["B15003"]["error"]
+        p = degree / total
+        var_degree = sum(err[f"B150030{n}"] ** 2 for n in (22, 23, 24, 25))
+        var_total = (p * err["B15003001"]) ** 2
+        var = var_degree - var_total if var_degree >= var_total else var_degree + var_total
         rows.append({
             "state": payload["geography"][geoid]["name"],
             "fips": geoid[-2:],
-            "bachelor_or_higher_pct": round(100 * degree / total, 1),
+            "bachelor_or_higher_pct": round(100 * p, 1),
+            "moe_90_pct_points": round(100 * math.sqrt(var) / total, 2),
         })
     rows.sort(key=lambda r: -r["bachelor_or_higher_pct"])
     out = {
