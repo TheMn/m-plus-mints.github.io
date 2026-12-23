@@ -127,6 +127,7 @@ function drawWaffle(data) {
             .attr("x", (d, k) => (k % 10) * (cell + gap))
             .attr("y", (d, k) => Math.floor(k / 10) * (cell + gap))
             .attr("width", cell).attr("height", cell).attr("rx", 3)
+            .call(animate, "pop", (d, k) => k * 8)
             .on("mouseenter", function (event, d) {
                 hoverOn(svg, g.selectAll(`.band-${d.band.replace("/", "")}`));
                 showTip(event, `<div class="tt-title">${d.year}</div>` +
@@ -166,19 +167,19 @@ function drawStacked(data) {
     // Annotations: pandemic and ChatGPT launch.
     const notes = [
         { year: 2020, text: "Pandemic" },
-        { year: 2023, text: "ChatGPT era" },
+        { year: 2023, text: "ChatGPT" },
     ];
     notes.forEach(n => {
         const cx = x(n.year) + x.bandwidth() / 2;
         svg.append("line").attr("class", "annotation-line")
             .attr("x1", cx).attr("x2", cx).attr("y1", m.top - 22).attr("y2", m.top - 4);
         svg.append("text").attr("class", "annotation").attr("x", cx)
-            .attr("y", m.top - 28).attr("text-anchor", n.year === 2023 ? "start" : "middle")
-            .attr("dx", n.year === 2023 ? -4 : 0).text(n.text);
+            .attr("y", m.top - 28).attr("text-anchor", "middle").text(n.text);
     });
 
     const series = d3.stack().keys(BANDS)(data);
-    const cols = svg.append("g").selectAll("g").data(data).join("g").attr("class", "mark");
+    const cols = svg.append("g").selectAll("g").data(data).join("g").attr("class", "mark")
+        .call(animate, "up", (d, i) => i * 40);
 
     cols.each(function (d, i) {
         const g = d3.select(this);
@@ -239,6 +240,7 @@ function drawGrouped(data) {
     groups.selectAll("path").data(d => YEARS.map(yr => ({ level: d.level, year: yr, value: d[yr], other: d }))).join("path")
         .attr("class", d => `mark fill-${d.year}`)
         .attr("d", d => vBarPath(barX(d.year), bw, y(0), y(d.value)))
+        .call(animate, "up", (d, i) => i * 350)  // 2019 first, then 2025
         .on("mouseenter", function (event, d) {
             hoverOn(svg, d3.select(this));
             showTip(event, `<div class="tt-title">${d.level}</div>` +
@@ -275,10 +277,12 @@ function drawBar(data) {
 
     const bars = svg.append("g").selectAll("g").data(data).join("g").attr("class", "mark");
     bars.append("path").attr("class", "fill-bar")
-        .attr("d", d => hBarPath(x(0), x(d.shareA), y(d.format) + (y.bandwidth() - bh) / 2, bh));
+        .attr("d", d => hBarPath(x(0), x(d.shareA), y(d.format) + (y.bandwidth() - bh) / 2, bh))
+        .call(animate, "right", (d, i) => i * 120);
     bars.append("text").attr("class", "value-label")
         .attr("x", d => x(d.shareA) + 6).attr("y", d => y(d.format) + y.bandwidth() / 2)
-        .attr("dy", "0.35em").text(d => pct(d.shareA));
+        .attr("dy", "0.35em").text(d => pct(d.shareA))
+        .call(animate, "fade", (d, i) => 500 + i * 120);
     bars.append("rect").attr("class", "hit")
         .attr("x", m.left).attr("width", width - m.left - m.right)
         .attr("y", d => y(d.format)).attr("height", y.bandwidth());
@@ -320,6 +324,7 @@ function drawHeatmap(data) {
         .attr("class", d => `mark heat-${bin(d.shareA)}`)
         .attr("x", d => x(d.year) + 1).attr("y", d => y(d.subject) + 1)   // 2px surface gap between cells
         .attr("width", x.bandwidth() - 2).attr("height", y.bandwidth() - 2).attr("rx", 2)
+        .call(animate, "fade", d => (d.year - years[0]) * 50)  // year by year
         .on("mouseenter", function (event, d) {
             hoverOn(svg, d3.select(this));
             showTip(event, `<div class="tt-title">${d.subject}, ${d.year}</div>` +
@@ -359,10 +364,13 @@ function drawDumbbell(data) {
         .attr("transform", d => `translate(0,${y(d.subject) + y.bandwidth() / 2})`);
 
     rows.append("line").attr("class", "dumbbell-link")
-        .attr("x1", d => x(d["2019"])).attr("x2", d => x(d["2025"]));
-    YEARS.forEach(yr => rows.append("circle").attr("class", `dot fill-${yr}`).attr("r", 6).attr("cx", d => x(d[yr])));
+        .attr("x1", d => x(d["2019"])).attr("x2", d => x(d["2025"]))
+        .call(animate, "wipe", (d, i) => 250 + i * 50);
+    YEARS.forEach((yr, k) => rows.append("circle").attr("class", `dot fill-${yr}`).attr("r", 6).attr("cx", d => x(d[yr]))
+        .call(animate, "pop", (d, i) => k * 700 + i * 50));
     rows.append("text").attr("class", "value-label")
-        .attr("x", d => x(d["2025"]) + 12).attr("dy", "0.35em").text(d => pts(d.change));
+        .attr("x", d => x(d["2025"]) + 12).attr("dy", "0.35em").text(d => pts(d.change))
+        .call(animate, "fade", (d, i) => 850 + i * 50);
     rows.append("rect").attr("class", "hit")
         .attr("x", m.left).attr("width", width - m.left).attr("y", -y.bandwidth() / 2).attr("height", y.bandwidth());
 

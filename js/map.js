@@ -9,7 +9,7 @@
  * choropleth: states keep their true relative areas, so big states do
  * not look more important than they are, and Alaska/Hawaii are shown
  * as insets. Colours come from CSS classes in style.css (map-0..5):
- * green, because this is a different measure from the purple A-grade
+ * yellow-orange, because this is a different measure from the purple A-grade
  * share in section 2. No inline styles.
  * Shared helpers (tip, showTip, moveTip, hideTip, makeSvg, hoverOn,
  * hoverOff, pct) come from js/charts.js, loaded before this file.
@@ -45,8 +45,14 @@ async function drawMap() {
             const row = byFips.get(d.id);
             return `mark ${row ? mapClass(row.bachelor_or_higher_pct) : "map-nodata"}`;
         })
-        .attr("d", path);
+        .attr("d", path)
+        .call(animate, "fade", d => {  // from the lowest share to the highest
+            const row = byFips.get(d.id);
+            return row ? Math.max(0, row.bachelor_or_higher_pct - 24) * 45 : 0;
+        });
 
+    // A thin outer edge keeps the palest states distinct from the card.
+    svg.append("path").attr("class", "map-coast").attr("d", path(topojson.mesh(us, us.objects.states, (a, b) => a === b)));
     svg.append("path").attr("class", "map-borders").attr("d", path(borders));
 
     // Outline and label Illinois, the state sections 2–3 are about. The label sits off the map, in clear space.

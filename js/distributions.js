@@ -53,13 +53,16 @@ function drawFan(data) {
     axisTitle(svg, "Course average (grade points, 0–4.0)", 0, 14);
 
     const band = (lo, hi) => d3.area().x(d => x(d.year)).y0(d => y(d[lo])).y1(d => y(d[hi])).curve(d3.curveMonotoneX);
-    svg.append("path").attr("class", "fan-outer").attr("d", band("p10", "p90")(data));
-    svg.append("path").attr("class", "fan-inner").attr("d", band("p25", "p75")(data));
+    svg.append("path").attr("class", "fan-outer").attr("d", band("p10", "p90")(data))
+        .call(animate, "wipe");
+    svg.append("path").attr("class", "fan-inner").attr("d", band("p25", "p75")(data))
+        .call(animate, "wipe", () => 150);
 
     eventMarkers(svg, x, m.top, height - m.bottom);
 
     svg.append("path").attr("class", "fan-median")
-        .attr("d", d3.line().x(d => x(d.year)).y(d => y(d.p50)).curve(d3.curveMonotoneX)(data));
+        .attr("d", d3.line().x(d => x(d.year)).y(d => y(d.p50)).curve(d3.curveMonotoneX)(data))
+        .attr("pathLength", 1).call(animate, "line", () => 300);
 
     // Selective direct labels: first and last median only.
     const first = data[0], last = data[data.length - 1];
@@ -128,10 +131,12 @@ function drawRidgeline(data) {
         .attr("class", "mark")
         .attr("transform", (d, i) => `translate(0,${base(i)})`);
 
-    ridges.append("path").attr("class", d => `ridge ${ridgeClass(d.year)}`).attr("d", d => area(d.density));
+    ridges.append("path").attr("class", d => `ridge ${ridgeClass(d.year)}`).attr("d", d => area(d.density))
+        .call(animate, "up", (d, i) => i * 60);
     ridges.append("line").attr("class", "ridge-median")
         .attr("x1", d => x(d.median)).attr("x2", d => x(d.median))
-        .attr("y1", 0).attr("y2", d => -h(densityAt(grid, d.density, d.median)));
+        .attr("y1", 0).attr("y2", d => -h(densityAt(grid, d.density, d.median)))
+        .call(animate, "fade", (d, i) => 500 + i * 60);
     ridges.append("text")
         .attr("class", d => (d.year === 2019 || d.year === 2025 ? "value-label" : null))
         .attr("x", m.left - 8).attr("dy", "-0.2em").attr("text-anchor", "end").text(d => d.year);
@@ -186,12 +191,14 @@ function drawViolin({ grid, levels }) {
         .attr("d", d => d3.area().curve(d3.curveBasis)
             .y((v, i) => y(grid[i]))
             .x0(d.cx + d.side)
-            .x1(v => d.cx + d.side * (1 + w(v)))(d.density));
+            .x1(v => d.cx + d.side * (1 + w(v)))(d.density))
+        .each(function (d) { d3.select(this).call(animate, d.side < 0 ? "left" : "right", () => (d.side < 0 ? 0 : 350)); });
 
     // Quartile lines (thin) and median line (thick), drawn across each half.
     const statLine = (sel, key, cls) => sel.append("line").attr("class", cls)
         .attr("x1", d => d.cx + d.side).attr("x2", d => d.cx + d.side * (1 + w(densityAt(grid, d.density, d[key]))))
-        .attr("y1", d => y(d[key])).attr("y2", d => y(d[key]));
+        .attr("y1", d => y(d[key])).attr("y2", d => y(d[key]))
+        .call(animate, "fade", () => 900);
     statLine(g, "q1", "violin-quartile");
     statLine(g, "q3", "violin-quartile");
     statLine(g, "median", "violin-median");
@@ -245,7 +252,8 @@ function drawBoxJitter(data) {
     const rows = svg.append("g").selectAll("g").data(data).join("g").attr("class", "mark")
         .attr("transform", d => `translate(0,${y(d.subject) + y.bandwidth() / 2})`);
 
-    rows.selectAll("circle").data(d => d.points).join("circle").attr("class", "jitter-dot")
+    rows.append("g").call(animate, "wipe", (d, i) => i * 60)
+        .selectAll("circle").data(d => d.points).join("circle").attr("class", "jitter-dot")
         .attr("r", 2.5).attr("cx", v => x(v)).attr("cy", () => jitter());
 
     rows.append("line").attr("class", "whisker").attr("x1", d => x(d.low)).attr("x2", d => x(d.q1));
@@ -254,8 +262,10 @@ function drawBoxJitter(data) {
         .attr("x1", d => x(d[k])).attr("x2", d => x(d[k])).attr("y1", -half / 2).attr("y2", half / 2));
     rows.append("rect").attr("class", "box")
         .attr("x", d => x(d.q1)).attr("width", d => x(d.q3) - x(d.q1)).attr("y", -half).attr("height", half * 2).attr("rx", 2);
+    rows.selectAll(".whisker, .box").call(animate, "fade", () => 700);
     rows.append("line").attr("class", "box-median")
-        .attr("x1", d => x(d.median)).attr("x2", d => x(d.median)).attr("y1", -half).attr("y2", half);
+        .attr("x1", d => x(d.median)).attr("x2", d => x(d.median)).attr("y1", -half).attr("y2", half)
+        .call(animate, "fade", () => 900);
 
     rows.append("rect").attr("class", "hit")
         .attr("x", m.left).attr("width", width - m.left).attr("y", -y.bandwidth() / 2).attr("height", y.bandwidth());
